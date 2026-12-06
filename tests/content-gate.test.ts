@@ -215,6 +215,77 @@ describe('mid-sentence colons (human-voice §3.14)', () => {
   });
 });
 
+describe('plain sentences (human-voice §3.29, §3.32–3.33)', () => {
+  const short = (n: number) => Array.from({ length: n }, (_, i) => `The team shipped fix ${i} on time.`);
+  const long = (n: number) =>
+    Array.from(
+      { length: n },
+      (_, i) =>
+        `When the review queue grows faster than the team can read it, and every change ${i} needs a second look from someone who knows the module, the backlog stops being a scheduling problem.`
+    );
+
+  it('flags a post where a large share of sentences runs long', () => {
+    const body = [...short(16), ...long(5)].join(' ');
+    expect(gate('l1.en.md', EN_FM, body)).toContain('sentences run past 30 words');
+  });
+
+  it('leaves a post with the odd long sentence alone', () => {
+    const body = [...short(19), ...long(2)].join(' ');
+    expect(gate('l2.en.md', EN_FM, body)).not.toContain('sentences run past 30 words');
+  });
+
+  it('does not judge the share on a short note', () => {
+    expect(gate('l3.en.md', EN_FM, [...short(5), ...long(5)].join(' '))).not.toContain('sentences run past');
+  });
+
+  it('flags the staged reveal', () => {
+    const out = gate(
+      'r1.en.md',
+      EN_FM,
+      "Here's the thing about reviews. The honest answer is that nobody reads them. The real cost is time."
+    );
+    expect(out).toContain(`plain: "here's the thing"`);
+    expect(out).toContain('plain: "the honest answer"');
+    expect(out).toContain('plain: "the real cost is"');
+  });
+
+  it('flags sentences about the piece', () => {
+    const out = gate('r2.en.md', EN_FM, "In this post I look at reviews. Let's dive into the queue. In other words, it's slow.");
+    expect(out).toContain('plain: "in this post"');
+    expect(out).toContain(`plain: "let's dive"`);
+    expect(out).toContain('plain: "in other words"');
+  });
+
+  it('leaves "the actual X" at the end of a clause alone', () => {
+    expect(gate('r3.en.md', EN_FM, 'Collecting the data is the actual problem. Nobody reads the reviews.')).not.toContain(
+      'plain:'
+    );
+  });
+});
+
+describe('中文 套话与揭晓句式 (human-voice §3.32, §3.37)', () => {
+  it('flags stock phrases and buzzwords', () => {
+    const out = gate('s1.zh.md', ZH_FM, '值得注意的是，这个工具本质上是在给团队赋能。');
+    expect(out).toContain('套话 "值得注意的是"');
+    expect(out).toContain('套话 "本质上"');
+    expect(out).toContain('套话 "赋能"');
+  });
+
+  it('flags the staged reveal', () => {
+    const out = gate('s2.zh.md', ZH_FM, '真正的问题是没人看评审。老实的答案是：看领域。');
+    expect(out).toContain('"真正的问题是…"');
+    expect(out).toContain('"老实的答案…"');
+  });
+
+  it('does not treat 真正…不是 as a reveal', () => {
+    expect(gate('s3.zh.md', ZH_FM, '真正让人记住的游戏不是这样。')).not.toContain('先铺垫');
+  });
+
+  it('ignores headings', () => {
+    expect(gate('s4.zh.md', ZH_FM, '## 一个诚实的反方观点\n\n评审没人看。')).not.toContain('先铺垫');
+  });
+});
+
 describe('one name for one thing', () => {
   const fm = `${EN_FM}\ndefinedTerm:\n  term: "coordination debt"\n  pos: "n."\n  definition: "d"`;
 

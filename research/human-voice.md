@@ -252,6 +252,139 @@ source, hedge and Claim Ledger ID survives it.
 - *Straight quotes.* Chinese needs full-width “” and 「」, and Capture marks quotations
   with curly quotes. Leave quote style alone.
 
+### Plain structure and sentences
+
+The pattern sweep catches words and shapes a model favours. These rules work one level
+up. They cover where the point sits in a piece, a paragraph and a sentence, and which
+sentences shouldn't be there at all. They come from people who teach plain prose:
+Joseph Williams's *Style: Lessons in Clarity and Grace*, Gopen and Swan's "The Science
+of Scientific Writing", Orwell's "Politics and the English Language", Paul Graham's
+"Write Simply", Steven Pinker's *The Sense of Style*, the GOV.UK style guide,
+plainlanguage.gov, and for Chinese 胡适's 八事 and 汪曾祺 on language (Sources). The
+"before" sentences are from our own posts. The "after" versions show the move and keep
+the claim. They aren't edits to the published files.
+
+Run these before the pattern sweep. A sentence you cut doesn't need its words fixed.
+
+26. **Lead with the point.** The first sentence of a piece, a section and a paragraph
+    says the thing that unit shows. It doesn't announce that something is coming. Test
+    it by reading only the first sentence of every paragraph. If those sentences don't
+    carry the argument, the points are buried in the middle. A sentence like "There are
+    three reasons this matters" fails the test. The first reason passes it.
+    plainlanguage.gov asks for the most important information first, and Williams puts a
+    paragraph's point at the end of a short opening, then spends the rest backing it up.
+    A personal piece can open on a scene instead (`AGENTS.md`). Then the scene is the
+    point, and the same test applies to the paragraphs after it.
+27. **Known things first, new things last.** Start a sentence with something the reader
+    already has, such as the subject of the last sentence or a term already defined. End
+    it on what's new, because readers put the weight at the end. Gopen and Swan: "Place
+    in the stress position the 'new information' you want the reader to emphasize." Across
+    a paragraph, keep the subjects on the same few things. Williams calls that the topic
+    string. When every sentence starts on a different subject, the reader can't tell
+    what the paragraph is about.
+28. **Who does what.** Find the actor and the action. Make the actor the subject and the
+    action the verb. Nouns built from verbs (Pinker borrows Helen Sword's name for them,
+    "zombie nouns": implementation, consideration, adoption) hide both. §3.12 is the
+    Chinese version.
+    - Before (`consulting-barbell`): "What survives, and gets repriced upward, is
+      judgment in genuinely novel situations, qualitative discernment, and the
+      willingness to bear concentrated risk."
+    - After, if the author confirms that clients are the ones paying: "Clients will pay
+      more for judgment in genuinely novel situations, for qualitative discernment, and
+      for the willingness to bear concentrated risk."
+
+    Naming the actor often shows a gap in the claim. If the source doesn't say who
+    reprices the work, the editor doesn't guess. It's a question for the author, not a
+    wording fix.
+29. **Get to the subject and verb early, and keep them together.** Gopen and Swan:
+    "Follow a grammatical subject as soon as possible with its verb." A long opening
+    clause makes the reader hold everything in their head until the main verb shows up.
+    - Before (`consulting-outcomes`, 16 words before the subject): "When AI compresses the
+      time required to produce most consulting artefacts by five to ten times, the day
+      rate either has to come down, which destroys margins, or the unit of pricing has
+      to change."
+    - After: "AI cuts the time it takes to produce most consulting artefacts by five to
+      ten times. So the day rate has to come down, which destroys margins, or the unit
+      of pricing has to change."
+
+    One long sentence is fine, and §3.3 wants the lengths to vary. 汪曾祺: "语言的奥秘，
+    说穿了不过是长句与短句的搭配。" The trouble is a steady run of long ones. The gate
+    warns when more than 15% of a post's sentences pass 30 words. `consulting-outcomes`
+    is at 22% and `consulting-barbell` at 18%, then there's a gap to 14%, and most
+    posts sit under 8%. Split where a sentence makes two moves. Don't split a sentence
+    that walks through one mechanism.
+30. **Name the "this".** "That means…" or "This matters because…" sends the reader back
+    to guess which of the last few ideas "this" is. Put the noun after it, or use the
+    noun.
+    - Before (`agent-coordination-debt`, after a paragraph listing files, tickets and
+      workflows that agents change): "That means the scarce skill moves up the stack."
+    - After: "Because agents change things, the scarce skill moves up the stack."
+
+    中文同理。"这说明""这意味着"后面看得出"这"指什么才行，看不出就把名词写出来。
+31. **Say what is.** Orwell's cure for the "not un-" formation, in a footnote, is to
+    memorise "A not unblack dog was chasing a not unsmall rabbit across a not ungreen
+    field." "Not uncommon" means "common", and the count is better still. The published
+    posts have none of these. The rule is here so drafts stay that way. The corrective pivot (§3.2)
+    is the rationed exception.
+32. **No staged reveals.** Some sentences hold the answer back so it lands as a reveal:
+    "here's the question nobody's answering", "the honest version is", "the real import
+    isn't code any more", "what survives is", 真正的问题是, 老实的答案是：. The setup
+    says nothing the answer doesn't. Delete it and start with the answer.
+    - Before (`consulting-barbell`): "The honest version is that firms are running an
+      experiment on their own future senior bench, and the results won't be visible
+      for five to seven years."
+    - After: "Firms are running an experiment on their own future senior bench, and the
+      results won't be visible for five to seven years."
+
+    "The honest version/answer/counterpoint" appears in 6 of our 14 English posts,
+    which makes it the most reused frame we have. The Chinese posts carry the
+    same frame as 诚实的版本, 诚实的反方 and 老实的答案. When the author really said it,
+    it can stay once. It shouldn't be the house way to introduce a point. The gate flags
+    both languages.
+33. **Don't narrate the piece.** Sentences about the article are sentences not about the
+    subject. Pinker calls this metadiscourse. Cut "In this post", "As we'll see", "Let's
+    look at", "In other words", "To sum up", and openings like "This is the third in a
+    series, and worth a moment of synthesis" (`consulting-coordination`). If a series
+    needs a link back, one clause with the link does it. 中文的"本文将""下面我们来看"
+    "换句话说""总而言之"同理。
+34. **Put the example next to the claim.** An abstract claim followed two paragraphs
+    later by its case makes the reader carry the claim unsupported. Give the case in
+    the same sentence or the next one. Scott Alexander's writing advice is to use
+    concrete examples, and lots of them. Ours adds one limit. Examples come from the
+    sources or the author. An evidence-bearing example stays aligned across languages
+    (`AGENTS.md`, bilingual contract).
+35. **Cut the sentence that carries nothing.** Orwell's third rule: "If it is possible
+    to cut a word out, always cut it out." The same goes for sentences. Read each one
+    and ask whether a reader would miss it. Throat-clearing ("It's worth stepping back
+    for a moment"), a restatement of the last sentence, and a transition that only says
+    a new section has started all go. Paul Graham, in "Write Simply": "writing simply
+    keeps you honest. If you say nothing simply, it will be obvious to everyone,
+    including you." A cut that removes a hedge, a source or a claim isn't a cut. It's a
+    change of claim, and the Claim Ledger governs it.
+36. **Plain verbs, no props.** The GOV.UK style guide keeps a list of words to avoid
+    because they sound like action and say little: deliver, drive, empower, facilitate,
+    foster, impact (as a verb), key, transform, collaborate, commit, focus. Say what
+    happens. "Key to" becomes "needed for" or the reason. Intensifiers prop up a claim
+    without adding to it: genuinely, actually, really, meaningfully, fundamentally,
+    真正, 确实. The three consulting posts use genuinely, actually, really or truly 8–11
+    times each. We measured density per word and it doesn't separate the posts the
+    audit flagged from the rest. Two of the shortest posts score higher than the
+    consulting essays. So this one is a reading rule, not a lint. Cut the prop. If the
+    claim needs it, the claim needs evidence instead.
+37. **中文：言之有物，务去滥调套语。** 胡适《文学改良刍议》八事里有四条正好对着中文 AI
+    味："须言之有物""不作无病之呻吟""务去滥调套语""不讲对仗"。落到我们的稿子上：
+    - 删套话："值得注意的是""不难看出""毋庸置疑""归根结底""本质上""某种程度上"
+      "换句话说""综上所述"。删了意思不变就删；删了意思缺一块，就把缺的那块写成具体的
+      事。
+    - 不用黑话："赋能""抓手""底层逻辑""颗粒度""心智""拉通""飞轮"。写它在这句话里
+      具体指什么。术语表里的词例外。已发表的中文稿里，套话和黑话加起来 6 处（本质上
+      ×3、某种程度上、心智、赋能）。
+    - 不铺垫再揭晓（§3.32）："真正的问题是……""老实的答案是：……"直接写答案。
+    - 的字链不超过两个"的"。"团队的评审的标准的变化"拆成两句，或者改成动词句。
+    - 长短句搭配（汪曾祺，见 §3.29），但不排比、不对仗（§3.13）。
+
+    检查器会提示套话和揭晓句式，只提示，不拦。
+
 ## 4. The human pass (pre-publish checklist)
 
 The drafter runs this as a named revision step after the draft is complete, per
@@ -275,6 +408,11 @@ made directly, like other mechanical fixes.
 - [ ] Every "I used to think" / "I've come to think" / change-of-mind sentence traces to
       an author-supplied history, not to narrative glue connecting a model-built claim.
 - [ ] Light touches, if any, occur naturally; none inserted to hit a count.
+- [ ] Structure pass (§3.26–3.37) done on each version, top down: piece, then
+      paragraph, then sentence. Read only the first sentence of each paragraph and
+      check that together they carry the argument. Cut sentences a reader wouldn't
+      miss, staged reveals and sentences about the piece. Then fix what's left: who
+      does what, subject and verb early, every "this" named. 中文另过 §3.37。
 - [ ] Pattern sweep (§3.14–3.25) done on each version. No colon stands in for a removed
       dash, and no claim, number, source or hedge changed during the sweep.
 - [ ] Last pass, per language: "What here would make a reader think a model wrote it?"
@@ -307,6 +445,9 @@ published posts so a hit means something real rather than background noise.
 | **Template closer (§3.4)** | ≤ 2 other *active* posts share the closer's frame | 5 posts fail, all on "by the end of 2027, X will Y" |
 | Unslop sweep (§3.15–3.23): copula avoidance, significance "-ing" tails, vague attribution, filler, stacked hedges, extra LLM vocabulary, abstract metaphor nouns | zero; at most 3 reported per post | all passed (added 2026-12-06 as a guard for drafts) |
 | **Mid-sentence colons (§3.14)** | ≤ 1 per 100 words, once there are 3 or more | 3 posts fail (1/68–1/93), all from August 2026 |
+| **Long-sentence share (§3.29)** | ≤ 15% of sentences over 30 words, on posts with 20+ sentences | 2 posts fail (18%, 22%); the next is 14% |
+| **Staged reveal, narrating the piece (§3.32–3.33)** | zero; at most 3 reported per post | 11 hits across 8 of 14 posts |
+| **中文套话、黑话、揭晓句式 (§3.37, §3.32)** | zero; at most 3 of each reported per post | 套话/黑话 6 hits across 5 posts; 揭晓句式 9 across 6 |
 
 Every rule above the first bold row is now clear. That pass is the "after" column: 26 style warnings
 across the eighteen published files, down to zero, with every number and source link
@@ -338,6 +479,16 @@ clear: `ai-native-game-is-a-test`, `decisiveness-is-not-a-skill` and
 the setup-then-reveal shape ("here's the question nobody's answering: what…"), which is
 what §3.14 asks the drafter to stop producing. Some honest colons introduce an example,
 which is why it's a density warning and not a per-colon one.
+
+The three plain-structure rows were added the same day and are tuned the same way. They
+aren't clear either. The long-sentence share puts two consulting essays apart from the
+rest, with a gap from 18% down to 14%. The reveal rows catch a house habit more than a
+slip. "The honest version" and its relatives turn up in 6 of 14 posts in each
+language, and the Chinese posts carry the same frame as the English ones (诚实的版本,
+老实的答案). None of these rows can tell whether a paragraph leads with its point
+(§3.26), whether an example sits next to its claim (§3.34) or whether a sentence
+carries anything (§3.35). Those stay with the human pass. Intensifier density was
+measured and left out, for the reason in §3.36.
 
 The template-closer row is deliberately stricter than §3.4 as worded, and its warning
 says which rule it is applying rather than claiming to be that one. A three-post window
@@ -399,5 +550,24 @@ STE for runbooks and error messages (`docs/ops-runbook.md`), never for a post.
 - Lauren Tan, [`unslop` in pstack](https://github.com/cursor/plugins/tree/main/pstack/skills/unslop)
   (MIT, © 2026 Lauren Tan) — the pattern list adapted in §3.14–3.25; also published as
   [`poteto/noodle`'s unslop](https://github.com/poteto/noodle/tree/main/.agents/skills/unslop)
+- Joseph M. Williams, *Style: Lessons in Clarity and Grace* — characters as subjects,
+  actions as verbs, old before new, topic strings (§3.26–3.28)
+- George D. Gopen and Judith A. Swan, [The Science of Scientific Writing](https://www.win.tue.nl/~wstomv/quotes/science-of-scientific-writing.html)
+  (*American Scientist*, 1990) — stress position, topic position, subject next to its
+  verb (§3.27, §3.29)
+- George Orwell, [Politics and the English Language](https://www.orwellfoundation.com/the-orwell-foundation/orwell/essays-and-other-works/politics-and-the-english-language/)
+  — the six rules and the "not un-" footnote (§3.31, §3.35)
+- Paul Graham, [Write Simply](https://paulgraham.com/simply.html) (§3.35)
+- Steven Pinker, [*The Sense of Style*](https://stevenpinker.com/publications/sense-style-thinking-persons-guide-writing-21st-century)
+  — the curse of knowledge, metadiscourse, zombie nouns (§3.28, §3.33)
+- GOV.UK, [Style guide A to Z](https://www.gov.uk/guidance/style-guide/a-to-z) ("Words
+  to avoid") and [Writing for GOV.UK](https://www.gov.uk/guidance/content-design/writing-for-gov-uk) (§3.36);
+  [plainlanguage.gov guidelines](https://www.plainlanguage.gov/guidelines/) and
+  [digital.gov plain language guide](https://digital.gov/guides/plain-language) (§3.26)
+- Scott Alexander, [Nonfiction Writing Advice](https://slatestarcodex.com/2016/02/20/writing-advice/) (§3.34)
+- 胡适，[《文学改良刍议》](https://zh.wikisource.org/wiki/%E6%96%87%E5%AD%B8%E6%94%B9%E8%89%AF%E8%8A%BB%E8%AD%B0)
+  ——八事中的"须言之有物""不作无病之呻吟""务去滥调套语""不讲对仗"（§3.37）
+- 汪曾祺论语言，见[澎湃新闻的整理](https://m.thepaper.cn/newsDetail_forward_14888136)
+  ——"语言的奥秘，说穿了不过是长句与短句的搭配。"（§3.29）
 - Stratechery [About](https://stratechery.com/about/); Ben Horowitz, *The Hard Thing
   About Hard Things* (blog-first chapters); Bits about Money; jvns.ca; 阮一峰的网络日志

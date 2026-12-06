@@ -63,6 +63,13 @@ const EM_DASH_PER_WORDS = 150; // flag denser than ~1 em dash / 150 words
 const EN_COLON_PER_WORDS = 100;
 const EN_COLON_MIN = 3;
 const RUN_ON_WORDS = 60; // flag a single sentence longer than this
+// One 60-word run-on is caught above. This catches the steadier problem: prose where a
+// large share of sentences runs long, so the reader holds a clause open sentence after
+// sentence (human-voice.md §3.29). Corpus, with this gate's splitter: consulting-outcomes
+// 22%, consulting-barbell 18%, then a gap to 14% and below; most posts sit under 8%.
+const EN_LONG_SENTENCE_WORDS = 30;
+const EN_LONG_SHARE = 0.15;
+const EN_LONG_SHARE_MIN_SENTENCES = 20;
 
 // --- English advisory thresholds -------------------------------------------
 // The English side of this gate used to check only length, em-dash density, and
@@ -441,6 +448,20 @@ const EN_UNSLOP = [
     why: 'abstract metaphor noun; name the concrete thing (§3.20)',
   },
 ];
+// Sentences about the piece instead of its subject, and the staged reveal that holds
+// the answer back for effect (human-voice.md §3.32–3.33). Not a zero-corpus guard: 11
+// hits across 8 of 14 published English posts. "The honest version/answer/counterpoint"
+// alone appears in 6 of them, which makes it the corpus's most reused frame.
+const EN_PLAIN = [
+  {
+    re: /\bhere'?s (?:the (?:thing|question|catch|problem|kicker|twist|point|part|rub|trick)|why|what)\b|\bthe honest (?:version|answer|counterpoint|counter-case|truth)\b|\bthe (?:real|actual|true) \w+(?:-\w+)? (?:is|isn't|was)\b|\bthe (?:truth|reality) is\b|\bwhat'?s (?:interesting|striking|notable|telling) (?:is|here)\b|\bit turns out\b|\bmake no mistake\b|\blet that sink in\b/gi,
+    why: 'staged reveal; state the answer itself (§3.32)',
+  },
+  {
+    re: /\bin this (?:post|piece|essay|note|article)\b|\bthis (?:post|piece|essay|note) (?:argues|explores|looks at|is about)\b|\bas we'?(?:ll| will) see\b|\blet'?s (?:look at|dive|explore|unpack)\b|\bin short,|\bin other words\b|\bto sum up\b|\bput simply\b|\bsimply put\b/gi,
+    why: 'narrating the piece; say the thing (§3.33)',
+  },
+];
 // Colon followed by running text, not a list: "it does real work: for a pitch deck".
 // URLs ("https://") and times ("10:30") have no space after the colon, and a colon
 // that introduces a bulleted list is followed by "-" once lines are flattened.
@@ -521,6 +542,16 @@ const ZH_TEMPLATE = [
   { re: /这并不矛盾。\s*这正是/, label: '"这并不矛盾。这正是…"' },
   { re: /更好的[^，。、]{0,8}很简单/, label: '"更好的…很简单"' },
 ];
+// 胡适《文学改良刍议》"务去滥调套语": the stock phrases and business buzzwords that make
+// zh prose read as generated (human-voice.md §3.37). Corpus: 6 hits across 5 published
+// zh posts (本质上 ×3, 某种程度上, 心智, 赋能). Each reads better cut or made concrete.
+const ZH_STOCK =
+  /值得注意的是|值得一提的是|不难发现|不难看出|不可否认|毋庸置疑|显而易见|归根结底|归根到底|本质上|换句话说|换言之|某种程度上|一定程度上|总而言之|综上所述|由此可见|众所周知|赋能|抓手|底层逻辑|颗粒度|破局|心智|拉通|飞轮/g;
+// The zh staged reveal (§3.32): "真正的问题是…", "老实的答案是：…", "更诚实的版本是". Each
+// is the zh side of an EN_PLAIN hit. "真正…不是" is a contrast, not a reveal, so a 是
+// after 不 doesn't count.
+const ZH_REVEAL =
+  /真正的?[^，。！？：；]{0,8}(?<!不)(?:是|在于)|(?:诚实|老实|坦诚|坦白)的(?:答案|版本|反方|说法)|答案是：|问题在于：/g;
 const countHan = (s) => (s.match(/[一-鿿]/g) || []).length;
 
 const errors = [];
@@ -693,6 +724,14 @@ for (const file of targets) {
         warn(name, `long sentence (${n} words): "${sentence.split(/\s+/).slice(0, 8).join(' ')}…"`);
       }
     }
+    const realSentences = sentences.filter((s) => s.split(/\s+/).filter(Boolean).length > 3);
+    const longOnes = realSentences.filter((s) => s.split(/\s+/).filter(Boolean).length > EN_LONG_SENTENCE_WORDS).length;
+    if (realSentences.length >= EN_LONG_SHARE_MIN_SENTENCES && longOnes / realSentences.length > EN_LONG_SHARE) {
+      warn(
+        name,
+        `${longOnes} of ${realSentences.length} sentences run past ${EN_LONG_SENTENCE_WORDS} words (${Math.round((100 * longOnes) / realSentences.length)}%) — split where a sentence carries two moves (§3.29)`
+      );
+    }
 
     // 1. Contractions by default (human-voice.md §1 "No contractions, ever", §3.7).
     // The strongest single tell in our own published posts, and until now unchecked.
@@ -790,6 +829,14 @@ for (const file of targets) {
         if (unslopHits >= EN_MAX_REPORTED) break;
         unslopHits++;
         warn(name, `unslop: "${m}" — ${why}`);
+      }
+    }
+    let plainHits = 0;
+    for (const { re, why } of EN_PLAIN) {
+      for (const m of new Set([...prose.matchAll(re)].map((x) => x[0].toLowerCase()))) {
+        if (plainHits >= EN_MAX_REPORTED) break;
+        plainHits++;
+        warn(name, `plain: "${m}" — ${why}`);
       }
     }
     const colonWords = prose.split(/\s+/).filter(Boolean).length;
@@ -950,6 +997,15 @@ for (const file of targets) {
     // 3. "Proving" template sentences.
     for (const t of ZH_TEMPLATE) {
       if (t.re.test(prose)) warn(name, `template phrasing ${t.label} — say it plainer or cut`);
+    }
+    // 套话/黑话 and the staged reveal (human-voice.md §3.32, §3.37). Headings are left out,
+    // as the English checks leave them out.
+    const bodyProse = prose.replace(/^#+ .*$/gm, '');
+    for (const m of [...new Set(bodyProse.match(ZH_STOCK) || [])].slice(0, ZH_MAX_REPORTED)) {
+      warn(name, `套话 "${m}" — 删掉，或换成它具体指的那件事 (§3.37)`);
+    }
+    for (const m of [...new Set(bodyProse.match(ZH_REVEAL) || [])].slice(0, ZH_MAX_REPORTED)) {
+      warn(name, `"${m}…" — 先铺垫再揭晓的句式，直接说答案 (§3.32)`);
     }
     // Heavily stacked 不是…而是… (the zh form of "It is not X. It is Y." — fine once, noise repeated).
     const cleft = (prose.match(/不是[^，。、]{1,20}而是/g) || []).length;

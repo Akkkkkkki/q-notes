@@ -157,13 +157,15 @@ Check `research/voice.md` and `research/human-voice.md`:
 - never-list hits;
 - fancy/insider/clever-but-empty wording where a plain word works;
 - long dense multi-clause sentences that need splitting;
+- paragraphs that don't lead with their point (read only the first sentence of each, `research/human-voice.md` §3.26);
+- staged reveals (`the honest version is`, `here's the question`, `真正的问题是`) and sentences about the piece (§3.32–3.33);
 - em-dash density above roughly one per 150 words;
 - stacked `It is not X. It is Y.` / `What X actually means is...` constructions;
 - italics used for dramatic stress rather than quotes/coined terms/titles;
 - uncontracted English throughout;
 - rhetorical-question volleys and repeated aphorism closers;
 - reused recent opening/closing frames;
-- 中文翻译腔：万能动词、`在……的情况下`、前置长定语、多余的`被`、空转词、排比、升华句、英文式分号冒号、逐句对齐、硬加口语词。
+- 中文翻译腔：万能动词、`在……的情况下`、前置长定语、多余的`被`、空转词、排比、升华句、英文式分号冒号、逐句对齐、硬加口语词；套话和黑话（§3.37）。
 
 Read `scripts/content-gate.mjs` warnings first for the countable signals. Spend human
 attention on the talk test, invented first-person detail, reused framing, and whether each
