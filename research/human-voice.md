@@ -67,6 +67,15 @@ produces its own tell, just as detectable as the uniform prose it was meant to f
 3 and 6 exist as diagnostics for exactly this reason: they describe what to notice, not what
 to insert (`docs/material-form.md` §5).
 
+**The dash swapped for a colon.** The em-dash cap worked, and the staged reveal it
+targeted moved to the colon. Mid-sentence colons run at about one per 137 words across
+the English posts, more often than the cap allows dashes. The three densest posts are all
+from August 2026, at one per 68 to 93 words, and the PR #149 draft runs one per 88. That
+PR's body records how it happens. It cleared a dash warning by converting dash pairs "to
+colons/periods", and converted all six Chinese dashes the same way, though
+`research/voice.md` asks for a comma there. "The flattening does real work: for a pitch
+deck, for a headline" is the old dash reveal with different punctuation.
+
 **Fabricated intellectual autobiography.** A different failure the tells above don't catch,
 because the prose is clean and the scene isn't invented — the *mental history* is. A real
 draft (PR #62) wrote: "I used to buy that story. What actually forces a gate like this, I've
@@ -179,6 +188,70 @@ humor), and their rhythm is irregular because it follows thought, not template.
     偶尔自然出现，不当调味料加。也不排比、不升华：三句一组的排比和把技术观察拔高
     成人生道理的结尾，都是中文 AI 味的标志。结尾停在具体的预测、事实或问题上。
 
+### Pattern sweep (adapted from unslop)
+
+These rules come from the `unslop` skill in Lauren Tan's pstack, the prose pass behind
+her poteto-mode workflow (MIT; notice in `.claude/skills/unslop/LICENSE.pstack`). Its
+pattern list draws on the same Wikipedia catalogue as §1 and names tells §3 didn't. Where
+a rule here overlaps one above, the rule above governs. Run the sweep once the content is
+settled, on each language separately. It changes wording, never claims: every number,
+source, hedge and Claim Ledger ID survives it.
+
+14. **A colon introduces a list, a definition or an example.** Used as a mid-sentence
+    reveal ("it does real work: for a pitch deck") it's the dash under another name.
+    When you remove a dash, end the sentence or use a comma, as `research/voice.md`
+    Rhythm notes already asks. Don't swap in a colon. 中文同理：去掉破折号时用逗号或
+    句号，不要换成冒号。
+15. **Say what happened, not how much it matters.** Cut "pivotal moment", "marks a
+    shift", "setting the stage for", and trailing clauses like ", highlighting…",
+    ", underscoring…", ", reflecting…" that attach importance without adding a fact.
+16. **Name the source or cut the claim.** "Experts believe", "industry reports
+    suggest", "studies show", 业内普遍认为, 有分析指出 get a named, linked source or go.
+    This is the prose side of the research standard in `AGENTS.md`.
+17. **Use "is" and "has".** "Serves as", "stands as", "acts as a", "boasts" and
+    "features" avoid the plain verb. 中文的对应是"作为……而存在""扮演着……的角色"。
+18. **Use the natural number.** Don't force three examples, three adjectives or three
+    clauses because three sounds finished. §13's 不排比 is the same tell in Chinese.
+19. **One name per thing.** Don't rotate synonyms (model, system, tool, agent) for one
+    referent to avoid repeating a word. Repeating the noun is clearer.
+20. **Say the concrete thing.** If a sentence says how something feels ("the data stays
+    close at hand"), rewrite it as the mechanism, a number or an instruction. If it
+    can't be restated that way, cut it. The same goes for abstract metaphor nouns
+    (substrate, locus, nexus, wedge, vector, paradigm, bedrock) and the LLM words
+    unslop lists beyond §3.9 (enhance, foster, garner, showcase, interplay, enduring,
+    vibrant, utilize, facilitate, numerous). Glossary terms are the exception.
+21. **Name the actor.** "The reviewer rejected the PR", not "the PR was rejected".
+    Passive is fine when the actor is unknown or doesn't matter. §12's 被字能省就省 is
+    the Chinese version.
+22. **Replace the adverb with the fact.** "Significantly improves" becomes the measured
+    change. "Runs quickly" becomes the number. An adverb the author actually said, like
+    "honestly", stays.
+23. **Cut filler and stacked hedges.** "In order to" becomes "to", "due to the fact
+    that" becomes "because", and "it's worth noting that" goes. "Could potentially"
+    becomes "could". One hedge per uncertainty. A hedge that carries the author's real
+    doubt stays, and so does its strength (`docs/pipeline.md` §10).
+24. **No formatting tells.** Use sentence-case headings and no decorative emoji. Bold
+    only what a scanning reader needs, and don't write "**Label:** the label restated".
+25. **No generic closer.** "Only time will tell", "the future looks bright", 未来可期
+    and 让我们拭目以待 say nothing. End on the fact, detail or question the piece has
+    (§3.4, `docs/material-form.md`).
+
+**Not adopted from unslop, and why.**
+
+- *"Adding soul."* Unslop tells the editor to have opinions, use "I" when it fits, vary
+  rhythm and let some mess in. That's good advice for a writer editing their own text.
+  Here a model edits the author's text, so the same moves produce invented positions,
+  fabricated first person and manufactured burstiness (§1; §3.3, §3.5 and §3.6;
+  `docs/pipeline.md` §10). Opinions and first person come only from author material, and
+  rhythm stays a diagnostic. "Be specific" and "acknowledge complexity" survive only
+  where the material supplies the specifics or the doubt.
+- *No em dashes or parentheses at all.* The dash rule in `research/voice.md` Rhythm notes
+  is the author's confirmed preference (about one per 150 words, appositive lists only),
+  and §2 borrows the parenthetical aside on purpose. The author can tighten either one
+  there. This file doesn't override it.
+- *Straight quotes.* Chinese needs full-width “” and 「」, and Capture marks quotations
+  with curly quotes. Leave quote style alone.
+
 ## 4. The human pass (pre-publish checklist)
 
 The drafter runs this as a named revision step after the draft is complete, per
@@ -202,6 +275,11 @@ made directly, like other mechanical fixes.
 - [ ] Every "I used to think" / "I've come to think" / change-of-mind sentence traces to
       an author-supplied history, not to narrative glue connecting a model-built claim.
 - [ ] Light touches, if any, occur naturally; none inserted to hit a count.
+- [ ] Pattern sweep (§3.14–3.25) done on each version. No colon stands in for a removed
+      dash, and no claim, number, source or hedge changed during the sweep.
+- [ ] Last pass, per language: "What here would make a reader think a model wrote it?"
+      Fix what you find by cutting or plainer wording, never by adding an opinion,
+      scene or first-person line the author didn't supply.
 
 ## 5. What the linter checks, and what it can't
 
@@ -227,12 +305,15 @@ published posts so a hit means something real rather than background noise.
 | **Nobody home (§1)** | ≥ 3 author markers / 1,000 words, on a cited or long piece | 9 of 14 posts fail (0.0–2.3; quotes, links and slugs excluded) |
 | **Punchline metronome (§1, §3.2)** | ≤ 20% of paragraphs are a single sentence | 3 posts fail (22–29%) |
 | **Template closer (§3.4)** | ≤ 2 other *active* posts share the closer's frame | 5 posts fail, all on "by the end of 2027, X will Y" |
+| Unslop sweep (§3.15–3.23): copula avoidance, significance "-ing" tails, vague attribution, filler, stacked hedges, extra LLM vocabulary, abstract metaphor nouns | zero; at most 3 reported per post | all passed (added 2026-12-06 as a guard for drafts) |
+| **Mid-sentence colons (§3.14)** | ≤ 1 per 100 words, once there are 3 or more | 3 posts fail (1/68–1/93), all from August 2026 |
 
-Every rule above the bold rows is now clear. That pass is the "after" column: 26 style warnings
+Every rule above the first bold row is now clear. That pass is the "after" column: 26 style warnings
 across the eighteen published files, down to zero, with every number and source link
 byte-identical.
 
-The three bold rows were added on 2026-09-18 and are not clear — they are the
+The three bold rows from "Nobody home" to "Template closer" were added on 2026-09-18
+and are not clear — they are the
 `docs/reviews/2026-09-18-active-corpus-audit.md` findings made mechanical, and 9 of the 14
 active English posts trip at least one. They are deliberately calibrated differently from
 everything above them. The older thresholds were tuned against the published corpus so a
@@ -247,6 +328,16 @@ three of the nine trace to the same 2026-06-19 inbox spark and still read as mac
 because it set the topic rather than carrying the argument. The audit's §1 works that
 through.) On that axis there are no borderline cases, so none of the three needed a judgment
 call about where to put the line.
+
+The two unslop rows were added on 2026-12-06. The pattern sweep is a regression guard
+in the style of the never-list: the published corpus already scores zero on it, and its
+job is to catch a draft before the human pass does. The colon row is a texture rule
+tuned like the older ones, at the point where a post is unusual for us, and it isn't
+clear: `ai-native-game-is-a-test`, `decisiveness-is-not-a-skill` and
+`verification-gate-needs-a-name` trip it. The counted colons in those posts are mostly
+the setup-then-reveal shape ("here's the question nobody's answering: what…"), which is
+what §3.14 asks the drafter to stop producing. Some honest colons introduce an example,
+which is why it's a density warning and not a per-colon one.
 
 The template-closer row is deliberately stricter than §3.4 as worded, and its warning
 says which rule it is applying rather than claiming to be that one. A three-post window
@@ -305,5 +396,8 @@ STE for runbooks and error messages (`docs/ops-runbook.md`), never for a post.
 - 中文写作社区对"AI 味 = 翻译腔"的分析，如
   [写作中的 AI 味是哪儿来的](https://yage.ai/share/ai-chinese-translationese-20260418.html)、
   [中文去 AI 味写作指南](https://www.jamecling.com/archives/1175)
+- Lauren Tan, [`unslop` in pstack](https://github.com/cursor/plugins/tree/main/pstack/skills/unslop)
+  (MIT, © 2026 Lauren Tan) — the pattern list adapted in §3.14–3.25; also published as
+  [`poteto/noodle`'s unslop](https://github.com/poteto/noodle/tree/main/.agents/skills/unslop)
 - Stratechery [About](https://stratechery.com/about/); Ben Horowitz, *The Hard Thing
   About Hard Things* (blog-first chapters); Bits about Money; jvns.ca; 阮一峰的网络日志

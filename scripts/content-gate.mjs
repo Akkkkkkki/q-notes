@@ -56,6 +56,12 @@ const isLegacy = (name, fm) =>
 // genuinely dense enough to need a justification in the PR body).
 const WORD_CEILINGS = { note: 700, essay: 1500 }; // tracker: any
 const EM_DASH_PER_WORDS = 150; // flag denser than ~1 em dash / 150 words
+// A mid-sentence colon is often the em dash under another name: the dash cap above
+// moved the staged "reveal" to the colon (human-voice.md §1, §3.14). Corpus: 1 per
+// 137 words overall, and the three densest posts (all August 2026) run 1/68–1/93.
+// The minimum count keeps a short note with two honest colons from tripping it.
+const EN_COLON_PER_WORDS = 100;
+const EN_COLON_MIN = 3;
 const RUN_ON_WORDS = 60; // flag a single sentence longer than this
 
 // --- English advisory thresholds -------------------------------------------
@@ -402,6 +408,43 @@ const EN_LEXICON = [
 // vocabulary and appears four times in the corpus ("leverage ratios", "a real
 // source of leverage"), so matching the bare word would be a false positive.
 const EN_VERB_LEVERAGE = /\b(?:leverages|leveraging|leveraged|to leverage)\b/gi;
+// The countable half of the unslop pattern sweep (human-voice.md §3.15–3.23, adapted
+// from the unslop skill in pstack). Like EN_LEXICON these are regression guards: the
+// published corpus scores zero on every one, so a hit is a draft slipping, not noise.
+const EN_UNSLOP = [
+  {
+    re: /\b(?:serves?|served|serving|stands?|stood) as\b|\bboasts?\b/gi,
+    why: 'copula avoidance; say "is" or "has" (§3.17)',
+  },
+  {
+    re: /,\s+(?:highlighting|underscoring|emphasi[sz]ing|reflecting|showcasing|fostering|ensuring|signall?ing|cementing|solidifying|paving the way)\b/gi,
+    why: 'a trailing clause that asserts significance; cut it or state the fact (§3.15)',
+  },
+  {
+    re: /\b(?:experts|analysts|observers|critics|commentators) (?:say|believe|argue|suggest)\b|\b(?:studies|research) (?:shows?|suggests?)\b/gi,
+    why: 'vague attribution; name and link the source, or cut the claim (§3.16)',
+  },
+  {
+    re: /\b(?:in order to|due to the fact that|it(?:'s| is) worth noting|needless to say|at the end of the day)\b/gi,
+    why: 'filler; use the short form or delete it (§3.23)',
+  },
+  {
+    re: /\b(?:could|may|might|can) (?:potentially|possibly)\b/gi,
+    why: 'stacked hedge; one hedge per uncertainty (§3.23)',
+  },
+  {
+    re: /\b(?:enhanc(?:e|es|ed|ing)|garner(?:s|ed|ing)?|interplay|showcas(?:e|es|ed|ing)|vibrant|enduring|foster(?:s|ed|ing)?|utili[sz](?:e|es|ed|ing)|facilitat(?:e|es|ed|ing)|groundbreaking|renowned|indelible|numerous)\b/gi,
+    why: 'LLM vocabulary; use the plain word (§3.20)',
+  },
+  {
+    re: /\b(?:substrate|locus|nexus|paradigms?|bedrock|gold-plating)\b/gi,
+    why: 'abstract metaphor noun; name the concrete thing (§3.20)',
+  },
+];
+// Colon followed by running text, not a list: "it does real work: for a pitch deck".
+// URLs ("https://") and times ("10:30") have no space after the colon, and a colon
+// that introduces a bulleted list is followed by "-" once lines are flattened.
+const EN_MID_COLON = /[A-Za-z0-9)%"'”’]: +(?=[A-Za-z"“‘'])/g;
 // Fabricated intellectual autobiography (docs/pipeline.md §10, human-voice.md §1/§3.5):
 // a factual claim about the author's own mental history, not a style choice. These
 // match only the mental-history construction, never plain present-tense opinion
@@ -738,6 +781,24 @@ for (const file of targets) {
 
     for (const m of [...new Set([...prose.matchAll(EN_VERB_LEVERAGE)].map((x) => x[0]))].slice(0, EN_MAX_REPORTED)) {
       warn(name, `"${m}" — "leverage" as a verb is on the never-list; use "use" (the noun is fine)`);
+    }
+
+    // 6b. Unslop pattern sweep and colon density (human-voice.md §3.14–3.23).
+    let unslopHits = 0;
+    for (const { re, why } of EN_UNSLOP) {
+      for (const m of new Set([...prose.matchAll(re)].map((x) => x[0].replace(/^,\s+/, '').toLowerCase()))) {
+        if (unslopHits >= EN_MAX_REPORTED) break;
+        unslopHits++;
+        warn(name, `unslop: "${m}" — ${why}`);
+      }
+    }
+    const colonWords = prose.split(/\s+/).filter(Boolean).length;
+    const colons = (prose.match(EN_MID_COLON) || []).length;
+    if (colons >= EN_COLON_MIN && colonWords / colons < EN_COLON_PER_WORDS) {
+      warn(
+        name,
+        `${colons} mid-sentence colons in ${colonWords} words (denser than 1/${EN_COLON_PER_WORDS}) — a colon is for a list, definition or example; for a reveal, end the sentence or use a comma (§3.14)`
+      );
     }
 
     // 7. Nominalisations and stiff connectives — STE's verb rules, the two that

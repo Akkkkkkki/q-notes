@@ -145,6 +145,76 @@ describe('never-list lexicon and STE word rules', () => {
   });
 });
 
+describe('unslop pattern sweep (human-voice §3.14–3.23)', () => {
+  it('flags copula avoidance', () => {
+    expect(gate('u1.en.md', EN_FM, 'The dashboard serves as the single source of truth.')).toContain(
+      'unslop: "serves as"'
+    );
+  });
+
+  it('flags a trailing clause that only asserts significance', () => {
+    expect(gate('u2.en.md', EN_FM, 'The team shipped the fix, highlighting the value of tests.')).toContain(
+      'unslop: "highlighting"'
+    );
+  });
+
+  it('flags vague attribution, filler and a stacked hedge', () => {
+    const out = gate(
+      'u3.en.md',
+      EN_FM,
+      'Experts believe the market will grow. We cut scope in order to ship. The rollout could potentially stall.'
+    );
+    expect(out).toContain('unslop: "experts believe"');
+    expect(out).toContain('unslop: "in order to"');
+    expect(out).toContain('unslop: "could potentially"');
+  });
+
+  it('flags LLM vocabulary and abstract metaphor nouns', () => {
+    const out = gate('u4.en.md', EN_FM, 'The tool will enhance review. Trust is the substrate of the system.');
+    expect(out).toContain('unslop: "enhance"');
+    expect(out).toContain('unslop: "substrate"');
+  });
+
+  it('leaves the plain version alone', () => {
+    expect(gate('u5.en.md', EN_FM, 'The dashboard is the single source of truth. The team shipped the fix.')).not.toContain(
+      'unslop'
+    );
+  });
+
+  it('reports at most three sweep hits per post', () => {
+    const out = gate(
+      'u6.en.md',
+      EN_FM,
+      'It serves as a base. Experts believe it. We did it in order to ship. It could potentially fail. It will enhance things.'
+    );
+    expect(out.split('unslop:').length - 1).toBe(3);
+  });
+});
+
+describe('mid-sentence colons (human-voice §3.14)', () => {
+  const reveal = (n: number) =>
+    Array.from({ length: n }, (_, i) => `Here is the catch number ${i}: the cost moved somewhere else.`).join(' ');
+
+  it('flags the em dash swapped for a colon', () => {
+    expect(gate('c1.en.md', EN_FM, reveal(4))).toContain('mid-sentence colons');
+  });
+
+  it('does not count a colon that introduces a list', () => {
+    const body = ['Three things matter:', '', '- cost', '- speed', '- trust', '', 'Three more matter:', '', '- a', '- b', '', 'And these:', '', '- c'].join('\n');
+    expect(gate('c2.en.md', EN_FM, body)).not.toContain('mid-sentence colons');
+  });
+
+  it('ignores URLs, times and code', () => {
+    const body =
+      'See [the paper](https://example.com/a:b) and https://example.com/x at 10:30. Run `a: b` and `c: d` and `e: f`.';
+    expect(gate('c3.en.md', EN_FM, body)).not.toContain('mid-sentence colons');
+  });
+
+  it('leaves two honest colons in a short note alone', () => {
+    expect(gate('c4.en.md', EN_FM, reveal(2))).not.toContain('mid-sentence colons');
+  });
+});
+
 describe('one name for one thing', () => {
   const fm = `${EN_FM}\ndefinedTerm:\n  term: "coordination debt"\n  pos: "n."\n  definition: "d"`;
 

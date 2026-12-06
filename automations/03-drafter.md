@@ -260,7 +260,9 @@ Only after the audit and form decision are fixed should you create the outline.
   version as a named revision step: the talk test (would you say this sentence to a
   smart friend?), contractions by default in English, rationed pivots and aphorisms,
   diagnose suspiciously uniform rhythm without manufacturing a short/long paragraph or
-  casual touch, no framing reused from the last three posts, 中文版不是英文的对齐翻译.
+  casual touch, no framing reused from the last three posts, 中文版不是英文的对齐翻译,
+  and the pattern sweep (§3.14–3.25). When the content gate flags dashes, end the
+  sentence or use a comma; a colon swapped in for a dash is the same tell.
   Include one line in the PR body confirming the pass ran and what it changed. A
   first-person moment must trace to author input; if the material has none, do not
   invent one or treat its absence as a defect. Never write a mental-history claim — "I used
