@@ -188,6 +188,24 @@ whichever of the four briefs is easiest to answer cold — `embodied-intelligenc
 most concrete anchor (the AI 睡眠舱 crib) and the author's own spark already states the
 thesis, so it may be the quickest to turn around.
 
+## Drafter repair — 2026-12-10
+
+Routine 03b reviewed head `acc4c6cf` on 2026-12-06 and returned **CUT** with one blocking
+failure: the C6 sentence in ¶4 used interview Q3's model-written framing ("a real loop or a
+well-rehearsed demo") instead of the author's answer ("Not yet but I welcome your view"),
+and reopened the loop/intelligence mix-up that C8 rules out. Applied both required cuts,
+as pure deletions in both languages:
+
+1. EN ¶4 → "I don't have a settled answer, and I don't have a specific case yet."
+   ZH ¶4 → "我目前手上也没有一个具体案例。谁有，我想听听。"
+2. Deleted ", whether or not the loop is doing the work I think it should" /
+   "，不管那个闭环有没有真的在起作用".
+
+Also applied the critic's optional C5 parity note: ZH "大语言模型似乎也经历过类似的事" →
+"大语言模型也经历过类似的事", matching EN and the author's unhedged Q4 comparison (the
+hedge stays on whether the line blurs, as in Q4). No claim was added; C5 and C6 keep their
+ledger entries. This head needs a fresh 03b pass before Routine 04 can go further.
+
 ## Drafter run report — 2026-09-17
 
 Second attempt at this interview. The first (PR #139, opened 2026-09-10) was closed
