@@ -145,6 +145,147 @@ describe('never-list lexicon and STE word rules', () => {
   });
 });
 
+describe('unslop pattern sweep (human-voice §3.14–3.23)', () => {
+  it('flags copula avoidance', () => {
+    expect(gate('u1.en.md', EN_FM, 'The dashboard serves as the single source of truth.')).toContain(
+      'unslop: "serves as"'
+    );
+  });
+
+  it('flags a trailing clause that only asserts significance', () => {
+    expect(gate('u2.en.md', EN_FM, 'The team shipped the fix, highlighting the value of tests.')).toContain(
+      'unslop: "highlighting"'
+    );
+  });
+
+  it('flags vague attribution, filler and a stacked hedge', () => {
+    const out = gate(
+      'u3.en.md',
+      EN_FM,
+      'Experts believe the market will grow. We cut scope in order to ship. The rollout could potentially stall.'
+    );
+    expect(out).toContain('unslop: "experts believe"');
+    expect(out).toContain('unslop: "in order to"');
+    expect(out).toContain('unslop: "could potentially"');
+  });
+
+  it('flags LLM vocabulary and abstract metaphor nouns', () => {
+    const out = gate('u4.en.md', EN_FM, 'The tool will enhance review. Trust is the substrate of the system.');
+    expect(out).toContain('unslop: "enhance"');
+    expect(out).toContain('unslop: "substrate"');
+  });
+
+  it('leaves the plain version alone', () => {
+    expect(gate('u5.en.md', EN_FM, 'The dashboard is the single source of truth. The team shipped the fix.')).not.toContain(
+      'unslop'
+    );
+  });
+
+  it('reports at most three sweep hits per post', () => {
+    const out = gate(
+      'u6.en.md',
+      EN_FM,
+      'It serves as a base. Experts believe it. We did it in order to ship. It could potentially fail. It will enhance things.'
+    );
+    expect(out.split('unslop:').length - 1).toBe(3);
+  });
+});
+
+describe('mid-sentence colons (human-voice §3.14)', () => {
+  const reveal = (n: number) =>
+    Array.from({ length: n }, (_, i) => `Here is the catch number ${i}: the cost moved somewhere else.`).join(' ');
+
+  it('flags the em dash swapped for a colon', () => {
+    expect(gate('c1.en.md', EN_FM, reveal(4))).toContain('mid-sentence colons');
+  });
+
+  it('does not count a colon that introduces a list', () => {
+    const body = ['Three things matter:', '', '- cost', '- speed', '- trust', '', 'Three more matter:', '', '- a', '- b', '', 'And these:', '', '- c'].join('\n');
+    expect(gate('c2.en.md', EN_FM, body)).not.toContain('mid-sentence colons');
+  });
+
+  it('ignores URLs, times and code', () => {
+    const body =
+      'See [the paper](https://example.com/a:b) and https://example.com/x at 10:30. Run `a: b` and `c: d` and `e: f`.';
+    expect(gate('c3.en.md', EN_FM, body)).not.toContain('mid-sentence colons');
+  });
+
+  it('leaves two honest colons in a short note alone', () => {
+    expect(gate('c4.en.md', EN_FM, reveal(2))).not.toContain('mid-sentence colons');
+  });
+});
+
+describe('plain sentences (human-voice §3.29, §3.32–3.33)', () => {
+  const short = (n: number) => Array.from({ length: n }, (_, i) => `The team shipped fix ${i} on time.`);
+  const long = (n: number) =>
+    Array.from(
+      { length: n },
+      (_, i) =>
+        `When the review queue grows faster than the team can read it, and every change ${i} needs a second look from someone who knows the module, the backlog stops being a scheduling problem.`
+    );
+
+  it('flags a post where a large share of sentences runs long', () => {
+    const body = [...short(16), ...long(5)].join(' ');
+    expect(gate('l1.en.md', EN_FM, body)).toContain('sentences run past 30 words');
+  });
+
+  it('leaves a post with the odd long sentence alone', () => {
+    const body = [...short(19), ...long(2)].join(' ');
+    expect(gate('l2.en.md', EN_FM, body)).not.toContain('sentences run past 30 words');
+  });
+
+  it('does not judge the share on a short note', () => {
+    expect(gate('l3.en.md', EN_FM, [...short(5), ...long(5)].join(' '))).not.toContain('sentences run past');
+  });
+
+  it('flags the staged reveal', () => {
+    const out = gate(
+      'r1.en.md',
+      EN_FM,
+      "Here's the thing about reviews. The honest answer is that nobody reads them. The real cost is time."
+    );
+    expect(out).toContain(`plain: "here's the thing"`);
+    expect(out).toContain('plain: "the honest answer"');
+    expect(out).toContain('plain: "the real cost is"');
+  });
+
+  it('flags sentences about the piece', () => {
+    const out = gate('r2.en.md', EN_FM, "In this post I look at reviews. Let's dive into the queue. In other words, it's slow.");
+    expect(out).toContain('plain: "in this post"');
+    expect(out).toContain(`plain: "let's dive"`);
+    expect(out).toContain('plain: "in other words"');
+  });
+
+  it('leaves "the actual X" at the end of a clause alone', () => {
+    expect(gate('r3.en.md', EN_FM, 'Collecting the data is the actual problem. Nobody reads the reviews.')).not.toContain(
+      'plain:'
+    );
+  });
+});
+
+describe('中文 套话与揭晓句式 (human-voice §3.32, §3.37)', () => {
+  it('flags stock phrases and buzzwords', () => {
+    const out = gate('s1.zh.md', ZH_FM, '值得注意的是，这个工具本质上是在给团队赋能。');
+    expect(out).toContain('套话 "值得注意的是"');
+    expect(out).toContain('套话 "本质上"');
+    expect(out).toContain('套话 "赋能"');
+  });
+
+  it('flags the staged reveal', () => {
+    const out = gate('s2.zh.md', ZH_FM, '真正的问题是没人看评审。老实的答案是：看领域。');
+    expect(out).toContain('"真正的问题是…"');
+    expect(out).toContain('"老实的答案…"');
+  });
+
+  it('does not treat 真正…不是 as a reveal', () => {
+    expect(gate('s3.zh.md', ZH_FM, '真正让人记住的游戏不是这样。')).not.toContain('先铺垫');
+  });
+
+  it('ignores headings', () => {
+    expect(gate('s4.zh.md', ZH_FM, '## 一个诚实的反方观点\n\n评审没人看。')).not.toContain('先铺垫');
+  });
+});
+
 describe('one name for one thing', () => {
   const fm = `${EN_FM}\ndefinedTerm:\n  term: "coordination debt"\n  pos: "n."\n  definition: "d"`;
 
