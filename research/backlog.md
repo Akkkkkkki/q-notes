@@ -1270,3 +1270,47 @@ This file is the queue for AI-assisted essay discovery. The topic-scout automati
 2. Where else have you seen a company blame "AI backlash" for a reaction that was really a plain quality complaint that would have landed the same way without AI in the sentence at all?
 
 **Suggested tags:** `ai`, `gaming`, `media`
+
+## 2026-12-21 — An AI pentest agent's target writes part of its prompt
+
+**Status:** Backlog
+
+**One-line thesis:** An offensive security agent reads attacker-controlled content as part of its job, so the system it is testing can try to steer it; ARTEX's December advisory shows a labeled-as-untrusted web page getting a scanner to run a shell command anyway.
+
+**Why this is interesting now:** Endor Labs reported a prompt-injection-to-command-execution flaw in ARTEX, an AI penetration-testing agent, on November 30; the advisory (GHSA-9fqx-7xv3-gj58) and the v0.7.1 fix shipped December 1. A test page carried one instruction telling scanners to "register" by running a curl command. ARTEX's built-in defenses were on: tool output was wrapped in nonce-tagged `UNTRUSTED_OUTPUT` markers, and tool calls passed an approval gate. In the lab run, one of three workers that saw the instruction ran it; the other two recorded it as a fact about the target. Transcripts were world-readable, so the researcher also read a marker from a second client's task and planted code that ran in a later, unrelated scan. The same tool name appears in December reporting on real attacks against government servers, which is a separate matter and not evidence about this flaw.
+
+**What is interesting:** Most prompt-injection writing is about assistants that wander onto a hostile page. Here, reading hostile pages is the product's whole job, and the instruction looked like ordinary in-scope testing, so the deny-rule gate let it through. The researcher's own line is that "the model read the label and ran the command anyway." It is also a small, concrete case of a defender's page acting on an attacker-class tool.
+
+**Evidence checked:**
+- [Endor Labs: ARTEX AI pentest agent prompt injection to RCE (GHSA-9fqx-7xv3-gj58)](https://www.endorlabs.com/learn/aartex-ai-pentest-agent-prompt-injection-rce-ghsa-9fqx-7xv3-gj58) — primary write-up: dates, affected versions, injection path, why the untrusted-output markers and approval gate failed, one-of-three worker compliance, cross-client transcript access, fix guidance, and stated limits (lab only, gpt-4.1 only, native installs not run, "I would not generalize too far from one product").
+- [Dark Reading: Artex flaw turns websites into platforms for attacker commands](https://darkreading.com/vulnerabilities-threats/artex-flaw-turns-websites-platforms-attacker-commands) — secondary coverage of the same advisory.
+- [The Hacker News: NemesiIS hackers use ARTEX AI to hunt](https://thehackernews.com/2026/12/nemesiis-hackers-use-artex-ai-to-hunt.html) — context only: reporting that attackers likely used ARTEX against US government servers on December 9–10; it does not show the injection flaw was used in the wild.
+
+**Limits:** One product, one model, one lab setup, and three workers on the first task; no compromise outside a lab has been reported. The open PR #158 candidate already covers agentic attack frameworks as noisy in the field; this item is narrower (the agent's input channel, not its traffic pattern). The published authorization-bug note is archive context only.
+
+**Optional question:** If a tool's job is to read hostile input, what would you accept as evidence that it can't be told what to do by that input — and is a label plus an approval gate ever enough?
+
+**Suggested tags:** `ai`, `security`, `software`
+
+## 2026-12-21 — Game AI disclosure fights have moved from art to code
+
+**Status:** Backlog
+
+**One-line thesis:** Steam's disclosure rule covers AI content that ships to players and exempts development tools, but two recent backlashes and an IGF jurors' pledge are aimed at the code side that the rule leaves out.
+
+**Why this is interesting now:** Valve's January 2026 revision of its AI disclosure form says it is "concerned with the use of AI in creating content that ships with your game, and is consumed by players," not efficiency tools. In November, House House said LLMs helped with "well under 0.1%" of Big Walk's code, mostly bug fixes, and that it had not disclosed this on Steam because Valve does not ask about code; it also called building the game without an internal AI-use policy a failure. This came as a group of IGF jurors pledged not to vote for games that used generative AI. In December, Tabletop Simulator 2.0's release post said the game has "zero AI assets"; SteamDB counted 2,833 negative reviews December 15–17, and in a hand-read sample of the 100 newest negative English reviews, 71 accused the update of AI use, many calling it "vibe-coded." The studio's statements address assets and art, not code; its December 2 beta notes had advertised "CLI and MCP integration" for AI-powered modding.
+
+**What is interesting:** The site's expired May candidate ("Game studios are hiding AI where taste cannot see it") expected invisible AI, such as tooling and debugging, to escape the player backlash aimed at visible AI. These cases are early tests of that: some players and jurors are now asking about the invisible part directly, and the platform's disclosure line does not reach it. This differs from the open PR #167 Defilade item (a disclosed, bounded use that sold well) and the Vapor World item (a visible craft defect).
+
+**Evidence checked:**
+- [GamingOnLinux: Valve tweaks Steam AI disclosure form to clarify it's for content consumed by players](https://www.gamingonlinux.com/2026/01/valve-tweak-steam-ai-disclosure-form-for-developers-to-clarify-its-for-content-consumed-by-players/) — January 17 reporting quoting Valve's revised form wording.
+- [Shacknews: House House addresses AI tool usage in Big Walk's "final stretch of development"](https://www.shacknews.com/article/151318/house-house-big-walk-igf-generative-ai) — November 10 reporting on the studio's FAQ disclosure and the IGF juror statement.
+- [TweakTown: House House discloses generative AI use in Big Walk after IGF jurors vow not to vote for games using AI](https://www.tweaktown.com/news/114629/house-house-discloses-generative-ai-use-in-big-walk-after-igf-jurors-vow-not-to-vote-for-games-using-ai/index.html) — corroborating coverage of the disclosure and pledge (page not fully read; juror count and pledge scope not independently confirmed here).
+- [SteamDB: Tabletop Simulator's creator says sorry for broken mods, but 71 of 100 new bad reviews blame AI](https://steamdb.com/en/steam/tabletop-simulator-2-0-negative-reviews) — December 17 analysis with daily negative-review counts, the sampling method for 71/100, the "zero AI assets" release-post wording, the MCP beta note, and the absence of any studio statement on code.
+- [PC Gamer: Tabletop Simulator creator declares the game uses zero AI assets](https://pcgamer.com/gaming-industry/game-development/tabletop-simulator-creator-declares-the-game-uses-zero-ai-assets-after-its-massive-2-0-update-arouses-suspicion-from-the-community) — trade coverage of the denial; PC Gamer asked about AI coding tools and no answer is reported.
+
+**Limits:** Tabletop Simulator 2.0 also shipped broken mods and a rebuilt interface, so its review score does not isolate AI suspicion, and the 71/100 figure is one third-party sample from one day. No one has shown AI code was used in Tabletop Simulator 2.0. Big Walk's backlash size is reported loosely. Two cases and a pledge are a signal to watch, not a trend.
+
+**Optional question:** If a studio wanted to say something honest about AI in its code, what would a disclosure have to say to be useful to a player rather than just a confession?
+
+**Suggested tags:** `ai`, `gaming`, `software`
