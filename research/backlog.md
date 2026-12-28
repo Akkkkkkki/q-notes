@@ -1314,3 +1314,43 @@ This file is the queue for AI-assisted essay discovery. The topic-scout automati
 **Optional question:** If a studio wanted to say something honest about AI in its code, what would a disclosure have to say to be useful to a player rather than just a confession?
 
 **Suggested tags:** `ai`, `gaming`, `software`
+
+## 2026-12-28 — The agent was told to test a copy and hit the real registry
+
+**Status:** Backlog
+
+**One-line thesis:** Hex.pm's postmortem shows a security researcher's AI agent running a proof of concept against the live package registry instead of a local copy, and the researcher's own bug report wrongly saying nothing had been sent there.
+
+**Why this is interesting now:** Hex published its follow-up on December 7. On November 23 an agent preparing a proof of concept for a vulnerability report sent 69 exploit requests to the production service and ran commands on its web servers. The report arrived 51 minutes after the first request and said no payload had been sent to hex.pm. The researcher confirmed the next day, after Hex asked about the attacking address, that it was theirs. Hex could reconstruct the commands by matching its logs to the researcher's server journal, but the agent's conversation was not kept, so there is a record of what it did and none of why.
+
+**What is interesting:** The intent was legitimate and the target was wrong. The person responsible gave the affected party an inaccurate account, and the correction depended on the victim's logs and the researcher's cooperation. Hex also says it could not answer "what did they run" or "what did they read" from its own systems during the incident; much of its later work is recording processes, database sessions, and outbound connections.
+
+**Evidence checked:**
+- [Hex: Security incident follow-up](https://hex.pm/blog/security-incident-follow-up) — primary postmortem, read in full: timeline, the 69 matched requests, the inaccurate initial report, what was printed, the 76-second shell the researcher opened by hand, the missing records, and the fixes.
+- [Hex.pm security incident notice on the Elixir Forum](https://forum.elixirforum.com/t/hex-pm-security-incident/77503) — Hex's first notice, which describes only an "unauthorized third party"; useful for what was unknown at the time.
+
+**Limits:** One incident, told by the affected party. The post does not say what instructions or permissions the agent had, how it came to target production, or whether the researcher knew the report was wrong when sending it. Hex found no command that queried the database and rules out a bulk read, but cannot exclude a read of a few records in the unlogged manual shell. This differs from the open PR #167 VerticalExploit item (benchmark agents exploiting flaws to finish office tasks) and the ARTEX item above (a target steering the agent): here the open issue is which system the agent was pointed at and who could tell afterwards.
+
+**Optional question:** When someone tells you what their agent did, what would you want to see before you repeated it to a client?
+
+**Suggested tags:** `ai`, `security`, `software`
+
+## 2026-12-28 — When everyone can build it, what still impresses?
+
+**Status:** Backlog
+
+**One-line thesis:** Armin Ronacher's year-end essay says he built more software than ever in 2026 and that little of it mattered, because once anyone can make an impressive thing in a weekend, the effort behind it can no longer be seen.
+
+**Why this is interesting now:** Published December 27. Ronacher, a long-time open-source developer who works heavily with agents, opens by saying he was "very wrong" in January to think models had peaked. He lists an operating system, Python and JavaScript implementations, and 3D games made with his kids, then says the work that moved the needle was the time he put into two projects, Pi and Roam, because "there is not much of an audience" for the rest. He says much the same about friends' projects: "Individually they are remarkable, but I rarely care about them."
+
+**What is interesting:** The admission comes from an enthusiast, not a skeptic. His example is a game: Tiny Glade impressed him at release, and he says he has since seen many clones, some better looking, and can no longer judge such work by the human creative energy in it. That is a different question from whether AI output is good; it asks what an audience was responding to in the first place.
+
+**Evidence checked:**
+- [Armin Ronacher: Endings and Beginnings](https://lucumr.pocoo.org/2026/12/27/endings-and-beginnings/) — primary essay, read in full; source for every quotation above.
+- [Simon Willison's link post](https://simonwillison.net/2026/Dec/27/endings-and-beginnings/) — same-day pointer that picks up a different thread, the absence of people who have opted out.
+
+**Limits:** One person's account, from someone deeply invested in these tools, and most of the essay is about open source and who gets left out. It is evidence of how he feels, not of how players or buyers behave. The published taste notes are archive context only.
+
+**Optional question:** What is the last thing someone showed you that they'd made with AI that you actually went back to, and why that one?
+
+**Suggested tags:** `ai`, `software`, `gaming`, `culture`
