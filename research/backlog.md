@@ -1354,3 +1354,43 @@ This file is the queue for AI-assisted essay discovery. The topic-scout automati
 **Optional question:** What is the last thing someone showed you that they'd made with AI that you actually went back to, and why that one?
 
 **Suggested tags:** `ai`, `software`, `gaming`, `culture`
+
+## 2027-01-01 — Which edits survive a fresh chat?
+
+**Status:** Backlog
+
+**One-line thesis:** A team can mistake the benefit of working with an agent for weeks for a benefit anyone will get from installing its skill.
+
+**Why this is interesting now:** In his December 29 retrospective, Simon Willison describes reviewing illustrated transcripts in one Claude Code conversation. He says his occasional corrections carried into later pages. He eventually had Claude turn the process into a reusable skill.
+
+**What is interesting:** A consultant handing over that workflow could give the client a polished example and the exact instructions, yet leave one question open. Which editorial decisions depended on having been corrected before? A handover test could use an unseen video and count the edits the reviewer has to explain a second time.
+
+**Evidence checked:**
+- [Simon Willison’s Datasette retrospective](https://simonwillison.net/2026/Dec/29/advent-calendar-retrospective/) — his prompt, review process and account of corrections carrying forward.
+- [The published skill](https://github.com/simonw/skills/blob/main/video-transcript-page/SKILL.md) — specifies where frames belong and how to link them to the recording. It gives a second operator concrete instructions to try.
+
+**Limits:** The skill may capture every correction that mattered. Willison reports very few edits. If a fresh session needs the same or fewer corrections on matched videos, the proposed handover problem disappears for this case.
+
+**Optional question:** Which correction would you expect to have to explain twice?
+
+**Suggested tags:** `ai`, `software`, `consulting`
+
+## 2027-01-01 — How many villagers should care that you’ve arrived?
+
+**Status:** Backlog
+
+**One-line thesis:** A village can feel staged even when every conversation is different, if every villager has something relevant to tell you.
+
+**Why this is interesting now:** In a late-December GamesRadar+ interview, Tomaszkiewicz imagines a town where everyone talks loudly about local plot hooks. In the same feature, Ubisoft’s Xavier Manzanares describes waiting for a player interaction before generating relevant material.
+
+**What is interesting:** A writer can vary two things independently. How often does a passerby offer a clue? How many ways can they phrase it? Try the same walk through town with half the conversations devoted to concerns the player can’t act on. That gives a game critic a specific way to judge whether the crowd seems to have a life of its own.
+
+**Evidence checked:**
+- [GamesRadar+ developer interviews](https://www.gamesradar.com/games/from-gta-to-the-witcher-devs-explain-what-the-next-generation-of-npcs-will-offer-us-and-how-they-got-here/) — the hypothetical town and the heist companions who reconsider an entry route when prompted.
+- [Ubisoft’s 2024 Neo NPC announcement](https://staticctf.ubisoft.com/8aefmxkxpxwl/Mw2s4KjssknqHHh1VIf8V/720296810ecc3deae51778a219732c7f/PRESS_RELEASE_GDC_UbisoftUnveilsNEONPC_190324.pdf) — establishes the prototype’s age and scope.
+
+**Limits:** Players seek out heist partners for advice. A passerby serves a different purpose. The interviews leave player reactions unmeasured. If players read irrelevant talk as wasted time and find the clue-heavy town equally believable, the case for cutting clues falls away.
+
+**Optional question:** When did you last stop to listen to a game character who had nothing useful to offer?
+
+**Suggested tags:** `gaming`, `ai`, `culture`
