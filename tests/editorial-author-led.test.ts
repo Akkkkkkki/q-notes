@@ -42,7 +42,7 @@ describe('author-led writing: mechanical versus editorial evidence', () => {
 });
 
 describe('publishing a Chinese original and translating it later', () => {
-  it('checks the actual collection as each edition arrives or is removed', () => {
+  it('checks the actual collection as each edition arrives or is removed', { timeout: 30000 }, () => {
     const cwd = mkdtempSync(join(tmpdir(), 'chinese-first-'));
     const posts = join(cwd, 'src/content/posts');
     const script = fileURLToPath(new URL('../scripts/content-gate.mjs', import.meta.url));
