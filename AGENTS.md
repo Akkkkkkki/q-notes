@@ -9,7 +9,7 @@ The editorial pipeline — content forms, author-led assistance, definitions of 
 ## Author intent and review order
 
 Capture → choose whether to develop → author writing or targeted AI help → review
-ownership/meaning/evidence → edit style → bilingual preview → explicit publication.
+ownership/meaning/evidence → edit style → preview of the edition being published → explicit publication.
 A private fragment, an unresolved question, or no draft is an ordinary successful outcome.
 Saving an answer, a calendar firing, expiry, and earlier publication never authorize a
 new draft. Use author-selected material with explicit drafting intent; a current
@@ -61,7 +61,7 @@ Personal writing may earn its place through scene, detail, humor, or an open que
 
 ## Independent editorial critic
 
-After the bilingual draft PR exists and before the ship gate can post Ready, run `automations/03b-editorial-critic.md` using `docs/editorial-critic.md` as the canonical contract.
+After the content PR exists and before the ship gate can post Ready, run `automations/03b-editorial-critic.md` using `docs/editorial-critic.md` as the canonical contract.
 
 The PR-facing output stays compact and singular:
 
@@ -90,15 +90,9 @@ Do not add a family of permanent top-level audit sections as later v3 rules land
 
 A critic `KEEP` is valid only for the semantic draft reviewed. A thesis, Claim Ledger, evidence, form/tier, major-scope, hypothesis-adoption, or other substantive reasoning change requires a fresh pass. Purely mechanical typo/format/link/build or claim-preserving voice edits do not force another model review; Routine 04 must verify that they changed no semantic scope before carrying a `KEEP` forward.
 
-## Bilingual contract
+## Publication languages
 
-- Every published piece has an English and a Chinese version, shipped in the same PR as one editorial unit.
-- The two versions are transcreations, not literal translations. They share one Claim Ledger and must preserve the same thesis, required factual claims, numbers/dates, source support, causal direction, stance/uncertainty, and maturity/public meaning.
-- Their rhetorical structure is independent by language: claim order, section order, headings, paragraph boundaries, openings/closers, connective scaffolding, and length may differ. Matching structure is allowed when it is naturally best, but it is never required for parity.
-- Draft the second language from the shared source package (Author Kernel + Claim Ledger + sources/glossary + Material Audit), not by following the first language's sentence or section order. Run the final parity check by Claim Ledger ID.
-- Evidence-bearing examples stay aligned unless the Claim Ledger marks them optional/non-load-bearing. Purely rhetorical illustrations may adapt by language only when they add no new factual claim, change no thesis, and invent no firsthand experience.
-- Recurring terms use the renderings in `research/glossary.md`; new term decisions are appended there in the same PR.
-- The author's voice may originate in either language or both mixed; draft first in the language the input leans toward.
+Start new work in Chinese, even from mixed-language notes. A Chinese original is complete on its own. Preview its title, excerpt and body, then obtain explicit approval to publish. Translate only on Q's request, using the selected Chinese revision. Use its translationKey, preserve evidence, attribution, numbers, uncertainty and lifecycle, and review the English preview before publishing it. See pipeline §6 for source revision and parity checks.
 
 ## Pull request expectations
 

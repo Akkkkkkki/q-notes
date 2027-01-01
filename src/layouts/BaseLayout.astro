@@ -13,7 +13,7 @@ interface Props {
   author?: string;
   lang?: 'en' | 'zh';
   /** Sibling-language URL for this page. Defaults to the other language's home. */
-  langAlt?: string;
+  langAlt?: string | null;
 }
 
 const {
@@ -30,7 +30,7 @@ const {
 
 const homeHref = lang === 'zh' ? '/zh/' : '/';
 const journalHref = lang === 'zh' ? '/zh/journal' : '/journal';
-const altHref = langAlt ?? (lang === 'zh' ? '/' : '/zh/');
+const altHref = langAlt === undefined ? (lang === 'zh' ? '/' : '/zh/') : langAlt;
 
 const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
 const isHome = pathname === '/zh' || pathname === '/';
@@ -148,7 +148,7 @@ const jsonLD = type === 'article' && jsonLDArticle ? jsonLDArticle : jsonLDWebsi
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path></svg>
             <span class="hide-narrow">{nav.search}</span> <span class="hide-mobile" style="opacity:.55">⌘K</span>
           </button>
-          <span class="lang-toggle">
+          {altHref && <span class="lang-toggle">
             {lang === 'zh' ? (
               <>
                 <a href={altHref} style="border:1px solid var(--line);border-right:none;color:var(--muted);border-radius:6px 0 0 6px">EN</a>
@@ -160,7 +160,7 @@ const jsonLD = type === 'article' && jsonLDArticle ? jsonLDArticle : jsonLDWebsi
                 <a href={altHref} style="border:1px solid var(--line);border-left:none;color:var(--muted);border-radius:0 6px 6px 0">中</a>
               </>
             )}
-          </span>
+          </span>}
           <button type="button" class="theme-toggle" aria-label="Toggle theme" title="Toggle theme">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 3.5v17a8.5 8.5 0 0 0 0-17z" fill="currentColor" stroke="none"></path></svg>
           </button>
@@ -179,7 +179,7 @@ const jsonLD = type === 'article' && jsonLDArticle ? jsonLDArticle : jsonLDWebsi
         </div>
         <div style="display:flex;gap:16px;font:500 12px/1 var(--mono);color:var(--muted)">
           <a href={lang === 'zh' ? '/zh/rss.xml' : '/rss.xml'} style="color:var(--muted)">RSS</a>
-          <a href={altHref} style="color:var(--muted)">{lang === 'zh' ? 'EN' : '中文'}</a>
+          {altHref && <a href={altHref} style="color:var(--muted)">{lang === 'zh' ? 'EN' : '中文'}</a>}
           <a href="https://github.com/Akkkkkkki/q-notes" target="_blank" rel="noopener" style="color:var(--muted)">GitHub</a>
         </div>
       </div>

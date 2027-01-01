@@ -8,6 +8,8 @@ Start with what seems interesting in the supplied material, the consequential ga
 one useful question. Ask more only when needed or requested. A complete existing draft
 needs no interview. Keeping the thought as a private fragment is a normal outcome.
 
+If Q asks for ideas without naming a topic, one optional prompt is “最近有什么事，你已经跟不同的人解释过好几次了？” Use the actual conversation and reader as a starting point. If Q has already supplied paragraphs, continue from those words.
+
 Prefer concrete experience, what the author believes, and what remains uncertain before
 suggesting counterframes. Research factual questions yourself. Never answer an
 unresolved author judgment on their behalf. Personal details, humor, and scenes do not
@@ -51,7 +53,7 @@ Only the author sets `Ready to draft`. Saving all answers, approaching expiry, o
 answering a question does not authorize drafting, including a short Note. Leave unsigned
 answers and their status intact. No deadline or substitute topic follows a skipped brief.
 When the author marks supplied material ready, scope still follows that material, and
-publication remains a separate explicit decision after bilingual preview.
+publication remains a separate explicit decision after previewing the edition to publish.
 
 If an authorized notification is useful: link the chosen piece and ask the one question.
 Do not add a weekly time commitment, deadline, or repeated reminder for paused work.

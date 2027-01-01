@@ -6,6 +6,8 @@ access. Read `AGENTS.md`, `docs/pipeline.md`, and the backlog format first.
 Surface useful reading or a question; do not generate a publishing assignment. No
 minimum candidate count or author-hook quota. A week with no candidate is normal.
 
+When Q asks for a starting point, offer one or two of their own selected notes verbatim, with source references. Leave marked translation requests to Routine 03. Treat a saved writing reference as a craft example: surface the author’s annotation when relevant. A saved source alone supplies no opinion or assignment.
+
 1. Review the existing backlog to avoid duplicate recommendations. An old source may
    need rechecking; age is not permission to draft from it or consume author answers.
 2. Read author-selected interests and relevant archive context. Archive bodies can

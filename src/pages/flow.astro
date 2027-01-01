@@ -4,6 +4,7 @@
 // (thoughts → topics → questions → draft → published) from real /api/flow
 // counts, then the same stages as tappable folds for the detail and actions.
 // Read-only except quick capture (rides POST /api/spark).
+import WritingDesk from '../components/WritingDesk.astro';
 import CompanionLayout from '../layouts/CompanionLayout.astro';
 ---
 
@@ -26,9 +27,6 @@ import CompanionLayout from '../layouts/CompanionLayout.astro';
     .attn .a-detail { color: var(--muted); font-size: 0.85rem; margin-top: 0.15rem; line-height: 1.42; }
     .card a { color: inherit; text-decoration: none; display: block; }
     .card .title { color: var(--ink); font-weight: 600; font-size: 0.93rem; }
-    #quick { display: flex; gap: 0.5rem; margin-bottom: 1.7rem; }
-    #quick input { flex: 1; min-width: 0; }
-    #quick button { flex: 0 0 auto; }
     #empty-now { color: var(--accent); font-size: 0.9rem; margin-bottom: 0.55rem; }
 
     /* The belt — the whole pipeline at a glance, active stages in accent. */
@@ -39,7 +37,6 @@ import CompanionLayout from '../layouts/CompanionLayout.astro';
     .belt .lbl { font-family: var(--mono); font-size: 0.56rem; line-height: 1.2; letter-spacing: 0.02em; color: var(--muted); text-align: center; }
     .belt .node.active .num, .belt .node.active .lbl { color: var(--accent); }
     .belt .arrow { color: var(--faint); margin-top: 0.4rem; font-size: 0.85rem; flex: 0 0 auto; }
-    .schedule { font-family: var(--mono); font-size: 0.68rem; color: var(--faint); text-align: center; margin-bottom: 1.7rem; line-height: 1.6; }
 
     /* Topic cards keep their take / pass actions. */
     .topic-actions { display: flex; gap: 0.4rem; margin-top: 0.6rem; }
@@ -63,20 +60,15 @@ import CompanionLayout from '../layouts/CompanionLayout.astro';
     #how p { font-size: 0.85rem; color: var(--muted); padding-top: 0.6rem; line-height: 1.55; }
   </style>
 
+  <WritingDesk />
   <main id="board" hidden>
     <section class="stage" id="now">
       <h2 data-i18n="today.now">Up to you</h2>
       <div id="now-list"></div>
     </section>
 
-    <div id="quick">
-      <input id="quick-text" enterkeyhint="send" placeholder="Save a quick thought…" data-i18n-ph="today.quickPlaceholder" />
-      <button id="quick-send" class="btn-primary" data-i18n="today.quickSave">Save</button>
-    </div>
-
     <div class="belt-label" data-i18n="today.belt">The belt</div>
     <div class="belt" id="belt"></div>
-    <p class="schedule" id="schedule" data-i18n="today.schedule"></p>
 
     <details class="stage-fold" id="fold-sparks">
       <summary><span data-i18n="today.foldSparks">Your thoughts</span> <span class="count" id="sparks-count"></span><span class="when" data-i18n="today.whenSparks">picked Mon</span></summary>
@@ -99,19 +91,16 @@ import CompanionLayout from '../layouts/CompanionLayout.astro';
     </details>
 
     <details class="stage-fold" id="fold-published">
-      <summary><span data-i18n="today.foldPublished">Published</span> <span class="when"><a href="/" style="color:var(--faint)" data-i18n="today.siteLink">the site →</a></span></summary>
+      <summary><span data-i18n="today.foldPublished">Published</span> <span class="when"><a href="/zh/" style="color:var(--faint)" data-i18n="today.siteLink">the site →</a></span></summary>
       <div class="fold-body"><div id="published-list"></div></div>
     </details>
 
     <details id="how">
       <summary data-i18n="today.howSummary">How this works</summary>
-      <p data-i18n="today.howBody">Save thoughts any time, steer the topic queue, and answer the week's questions in
-        your own words. The pipeline runs the rest on a weekly rhythm: picks topics Mon,
-        writes questions Tue, drafts Thu, checks Fri. You publish with one tap.</p>
+      <p data-i18n="today.howBody">Save a thought or resume your Chinese draft. Review the Chinese post when you want to publish.</p>
     </details>
   </main>
 
-  <p class="hint" data-i18n="today.hint">Thoughts → topics → questions → drafts → published · the pipeline runs the belt, you supply the point of view</p>
 
   <script is:inline>
     const { $, api, el, getToken, setStatus, setMeta, needToken, localDate, flowData, applyBadges, refreshBadges, attachDictation, t } = QN;
@@ -257,6 +246,12 @@ import CompanionLayout from '../layouts/CompanionLayout.astro';
 
       renderBelt(flow);
 
+      const seeds = $('writing-seeds');
+      seeds.replaceChildren();
+      for (const spark of flow.sparks.recent.filter(s => !s.consumed && !s.text.startsWith('[英译请求]')).slice(0, 2)) {
+        seeds.appendChild(el('li', '', spark.text));
+      }
+
       // Your thoughts
       $('sparks-count').textContent = t('today.nWaiting', { n: flow.sparks.unconsumed });
       const sparks = $('sparks-list');
@@ -392,27 +387,6 @@ import CompanionLayout from '../layouts/CompanionLayout.astro';
         setStatus(e.unauthorized || e.config ? '' : e.message);
       }
     }
-
-    async function quickSend() {
-      const input = $('quick-text');
-      const text = input.value.trim();
-      if (!text) return;
-      $('quick-send').disabled = true;
-      setStatus(t('capture.saving'));
-      try {
-        await api('/api/spark', { text, date: localDate() });
-        input.value = '';
-        setStatus(t('today.savedToThoughts'));
-        load();
-      } catch (e) {
-        if (!e.unauthorized && !e.config) setStatus(e.message);
-        else setStatus('');
-      } finally {
-        $('quick-send').disabled = false;
-      }
-    }
-    $('quick-send').addEventListener('click', quickSend);
-    $('quick-text').addEventListener('keydown', (e) => { if (e.key === 'Enter') quickSend(); });
 
     load();
   </script>

@@ -6,7 +6,7 @@ Trigger: explicit author drafting request, or a check for an unconsumed author-m
 
 ## Role
 
-You turn the author's raw thinking into a publishable bilingual piece. The author's
+You turn the author's raw thinking into a publishable Chinese piece. The author's
 words are the spine; your research is the skeleton's supporting evidence. You never
 invent the author's opinion. Read `AGENTS.md` (style), `docs/pipeline.md` §5–6 (tier
 checklists and bilingual contract), `docs/material-form.md` (the normative material/form
@@ -23,8 +23,7 @@ authorized only by current author interview/capture/input, explicitly adopted en
 
 ## Entry condition — selected material and drafting intent
 
-Read `AGENTS.md` and `docs/pipeline.md` first. Find an explicit author request to draft
-from selected material, or a current author-marked `Status: Ready to draft` brief.
+Read `AGENTS.md` and `docs/pipeline.md` first. Find an explicit author request to draft from selected material, an outstanding source-pinned translation request (see below), or a current author-marked `Status: Ready to draft` brief.
 Check later author edits/comments for withdrawal or changed scope, and existing PRs and
 `Drafted` records for an already-consumed request. Continue the existing piece rather
 than opening a duplicate. An old adoption record can support ownership; it does not
@@ -40,6 +39,8 @@ request a new article. Reuse confirmed material only within its recorded authori
 - Authorization permits work within the supplied scope, not mandatory completion. A
   private fragment, question, or no draft may still be the honest result. Preserve input
   in place; do not copy it into public Git/PR metadata to demonstrate that work occurred.
+
+For targeted help, respond in Chinese to the request alone. “帮我试个开头” means two short openings from supplied details, up to two sentences each. “读到哪里你没跟上？” means quote one specific jump and name the missing link as a reader. Leave the draft intact. Use an annotated reference for its technique, retaining attribution and Q’s own words. These requests do not authorize a full draft or PR.
 
 Once intent exists, review ownership, meaning, and evidence before style. Follow the
 material/form contract below; no theory, objection, taxonomy, prediction, or conclusion
@@ -151,7 +152,7 @@ Classify each load-bearing claim into one of four ownership classes (`docs/pipel
 Give each load-bearing claim a stable **Claim Ledger ID** (`C1`, `C2`, …) now, before
 Material Audit and before prose. The ID belongs to the semantic claim, not to a paragraph
 or language, and survives reordering between en and zh. Mark whether the claim is
-required in `EN + ZH`, optional/non-load-bearing, or excluded until adopted.
+required in `ZH` (or `EN + ZH` for a translation), optional/non-load-bearing, or excluded until adopted.
 
 A `Model-hypothesis` must never become an unqualified first-person author belief. Either
 exclude it from the prose or allow only an explicitly hedged open possibility, and in
@@ -255,7 +256,7 @@ Only after the audit and form decision are fixed should you create the outline.
   metadata against the same supported claim and uncertainty as the body. Use the
   evidence rules in `docs/editorial-critic.md`; flag unsupported inferences before
   smoothing their wording. The independent critic repeats this check later.
-- **Run the human pass before opening the PR.** After both language versions are
+- **Run the human pass before opening the PR.** When the requested edition is
   complete, run the pre-publish checklist in `research/human-voice.md` §4 on each
   version as a named revision step: the talk test (would you say this sentence to a
   smart friend?), contractions by default in English, rationed pivots and aphorisms,
@@ -275,70 +276,20 @@ Only after the audit and form decision are fixed should you create the outline.
   author's mental history, not sentence shape, and it is not caught by the "never invent
   a scene" rule above.
 - Frontmatter: `title`, `date`, `excerpt`, `tags` (include the tier: `note`/`essay`/`tracker`),
-  and once the bilingual schema lands, `lang`, `translationKey`, `maturity`.
+  plus `lang`, `translationKey`, `maturity`.
   Default `maturity: seedling` for Notes, `growing` for Essays.
 
-## Bilingual pass (same PR, always)
+## Chinese original, then translation on request
 
-The two files share one semantic source package; they do **not** share one required
-outline.
+Draft Chinese first. Author input may be Chinese, English or mixed. Save the Chinese edition at `src/content/posts/<translationKey>.zh.md`. For a Chinese-only draft record “Chinese original only” under the compatibility parity heading. All checks apply to the edition being published.
 
-1. **Build the shared package once.** Freeze the Author Kernel, Claim Ledger, Material
-   Audit, Form decision, source links, source-confidence/domain-limit information, and
-   glossary decisions before either language becomes the template.
-2. **Draft the first language naturally** in whichever language the author's input leans
-   toward. Let that language decide its own entry point, claim order, headings, paragraph
-   boundaries, and closer.
-3. **Draft the second language clean-room style.** Close/hide the first-language prose
-   while composing. Work from the shared package — Kernel + Claim Ledger + Material Audit
-   + sources + glossary — **not** from the first language's sentence order, section
-   order, or headings. The first-language article is available again only for the parity
-   pass after both drafts exist.
-4. **Run parity by Claim Ledger ID.** Every claim marked required in both languages must
-   appear in both with the same factual meaning, number/date, source support, causal
-   direction, and stance/uncertainty. Fix missing or drifted claims without forcing them
-   into the same location.
+An explicit English translation request is a separate entry condition. On a drafter run, check current author requests and the inbox for a line starting with `[英译请求]` after the date separator. The phone records the original's key, Git blob SHA and public URL. Confirm the request is current and authorized. Check for an existing English file, open PR or consumed request for the same key and revision; resume pending work instead of opening duplicates. Never infer translation intent from a saved link.
 
-Identical **in meaning** across versions: thesis, required claim set, factual claims,
-numbers/dates, source support, stance/uncertainty, and maturity/public meaning.
-
-Independent **by language**: claim order, section structure/order, headings and heading
-count, paragraph boundaries, rhetorical entry/close, connective scaffolding, and length.
-One language may combine two sections that the other splits, omit a heading the other
-uses, move context later, or state a claim earlier. A natural Chinese version may be
-materially shorter than English. **Do not impose a word-count or character-count ratio.**
-The question is whether required claims survived, not whether the files occupy similar
-space.
-
-Examples follow the same evidence rule:
-
-- If a company, study result, number, factual case, or firsthand event is evidence for a
-  load-bearing claim, keep that evidence aligned across languages unless the Claim Ledger
-  explicitly marks it optional/non-load-bearing.
-- If an example is purely rhetorical illustration, each language may use a more natural
-  equivalent as long as it adds no new factual claim, changes no thesis, and invents no
-  firsthand experience.
-
-Do not manufacture structural difference for its own sake. If both languages naturally
-choose the same shape, keep it. But suspicious 1:1 heading/paragraph alignment is a
-translation-shape smell to inspect, not a parity requirement.
-
-Use `research/glossary.md` for recurring term renderings; append any new term decisions
-you made to the glossary in the same PR.
-
-File placement depends on whether the Phase 2 bilingual site work (`docs/pipeline.md`
-§6) has landed — check `src/content.config.ts` for a `lang` field:
-- **Phase 2 landed**: `src/content/posts/<translationKey>.en.md` and
-  `<translationKey>.zh.md`.
-- **Not yet**: the collection publishes every file under `src/content/posts/` and
-  builds URLs from the file id, so a `.zh.md` file there would go live in the English
-  list. Keep the English version at the current `src/content/posts/<slug>.md`
-  convention and park the Chinese version at `drafts/zh/<slug>.md` (outside the
-  collection) in the same PR; Phase 2 moves parked files into place.
+Fetch the selected Chinese file and verify its blob SHA. If the current original has changed, pause for a revision choice. Translate the selected title, excerpt, metadata and body directly, using the glossary. Keep factual and firsthand details, attribution, uncertainty and sources. Use natural English phrasing. Write `src/content/posts/<translationKey>.en.md`, preserve the original and its lifecycle, and include the source revision and claim parity in the translation PR. Link the PR back to the request. English publication needs separate preview and approval.
 
 ## Closing the loop
 
-0. Run `node scripts/content-gate.mjs <en file> <zh file>` and clear what it reports.
+0. Run `node scripts/content-gate.mjs <changed post files>` and clear what it reports.
    The style warnings are the countable half of the human pass (`research/human-voice.md`
    §5) — uncontracted English, stacked corrective pivots, question volleys, clustered
    paragraph lengths, 万能动词. Fix them before the author sees them; leave a warning
@@ -367,7 +318,7 @@ File placement depends on whether the Phase 2 bilingual site work (`docs/pipelin
    title alternatives, retelling, or author-written final lines. Optional alternatives
    can be supplied when Q asks; an unanswered optional choice does not block review.
 
-Use these exact semantic shapes for the two parity sections (the claim text may be
+For an English translation, use these semantic shapes for the two parity sections (the claim text may be
 shortened for readability, but the IDs must match):
 
 ```md
@@ -426,5 +377,5 @@ including hedged ones. The draft must read correctly with every listed hypothesi
 or left hedged — a hypothesis is bonus material, not scaffolding. The author replies
 `**Adopt hypothesis — H1**` or `**Reject hypothesis — H1**`; the ship gate applies
 the decision (routine 04, step 4) — appending an adopted claim to
-`research/positions.md` and promoting it to a plain assertion in both languages, or stripping
+`research/positions.md` and promoting it to a plain assertion in the editions in scope, or stripping
 a rejected one with no record left anywhere.

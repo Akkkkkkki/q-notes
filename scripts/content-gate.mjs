@@ -1052,18 +1052,13 @@ for (const file of targets) {
 }
 
 // --- Pairing checks (every affected translationKey) ------------------------
-// One side present = an orphan (added one side, or deleted one side). Zero
-// sides = the whole post was removed, which is allowed.
+// Chinese originals can stand alone. An English translation needs its source.
 for (const key of affectedKeys) {
   const pair = index.get(key) ?? {};
-  const present = (pair.en ? 1 : 0) + (pair.zh ? 1 : 0);
-  if (present === 1) {
-    const where = `translationKey "${key}"`;
-    if (!pair.en) err(where, 'missing English version (.en.md) — orphaned bilingual pair');
-    if (!pair.zh) err(where, 'missing Chinese version (.zh.md) — orphaned bilingual pair');
-  } else if (present === 2) {
-    if (pair.en.frontmatter.date !== pair.zh.frontmatter.date)
-      warn(`translationKey "${key}"`, `date differs between en/zh (${pair.en.frontmatter.date} vs ${pair.zh.frontmatter.date})`);
+  if (pair.en && !pair.zh) {
+    err(`translationKey "${key}"`, 'missing Chinese original (.zh.md)');
+  }
+  if (pair.zh && pair.en) {
     if (pair.en.frontmatter.maturity !== pair.zh.frontmatter.maturity)
       warn(`translationKey "${key}"`, 'maturity differs between en/zh versions');
   }

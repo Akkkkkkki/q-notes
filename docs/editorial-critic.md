@@ -26,7 +26,7 @@ It is intentionally independent from both the drafter and the ship gate.
 ```text
 Author Kernel + Claim Ledger
 → Material Audit + Form decision
-→ bilingual draft PR
+→ Chinese draft or requested translation PR
 → independent editorial critic (03b)
 → scope repair when needed
 → fresh critic KEEP

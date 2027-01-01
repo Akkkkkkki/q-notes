@@ -65,11 +65,11 @@ your last verdict and act before any new verdict:
 - `**Voice flag — keep/cut:**` and `**Downgrade to note**` → apply as stated.
 - `**Adopt hypothesis — Hn.**` → append the adopted position (date, PR number, source tag)
   to `research/positions.md` **directly on `main`**, so the adoption survives this PR's
-  later fate. Promote any hedged draft rendering to a plain assertion in both languages;
+  later fate. Promote any hedged draft rendering to a plain assertion in each available edition;
   if the hypothesis was fully quarantined, add the assertion at the natural rhetorical
   point in each language independently. Mark the PR-body hypothesis `Status: adopted`.
 - `**Reject hypothesis — Hn.**` → mark it `Status: rejected`, remove any first-person
-  residue from both languages, and record nothing in `positions.md` or `voice.md`.
+  residue from available editions, and record nothing in `positions.md` or `voice.md`.
 
 After applying feedback, determine whether it changed the semantic draft. Changes to the
 thesis, Claim Ledger, evidence, form/tier, major sections, substantive title scope,
@@ -122,7 +122,7 @@ Do not add editorial furniture to save a tier. A Note counterpoint is conditiona
 Essay prediction is opportunistic. Never invent a counterargument, prediction, extra
 example, or conclusion to satisfy an old template.
 
-Spot-check the PR body's `## Bilingual parity` table against both files **by Claim Ledger
+For Chinese-only publication, verify the Chinese draft and skip cross-language parity. For a translation, confirm the author's request and selected Chinese source revision. Spot-check the PR body's `## Bilingual parity` table against both files **by Claim Ledger
 ID**, not outline position. Every claim required in both languages must appear in en and
 zh with the same factual meaning, number/date, source support, causal direction, and
 stance/uncertainty. Evidence-bearing examples stay aligned unless marked optional.
@@ -169,7 +169,7 @@ Check `research/voice.md` and `research/human-voice.md`:
 
 Read `scripts/content-gate.mjs` warnings first for the countable signals. Spend human
 attention on the talk test, invented first-person detail, reused framing, and whether each
-language was composed natively.
+edition reads naturally in its language.
 
 Unambiguous claim-preserving fixes get made and pushed. Anything that would change a
 load-bearing claim is a question, not a silent rewrite. Voice flags never block an
@@ -183,7 +183,7 @@ quota.
 
 Only after steps 1–5 pass, including a current applicable critic `KEEP`, comment
 `Ready to ship` with `<!-- q-notes: ship-gate head=<current full SHA> verdict=ready -->`.
-Keep the payload to the supported point, preview of both languages including titles and
+Keep the payload to the supported point, preview of the edition being published including its title and
 excerpts, and any consequential decision. Ready means review checks passed; publication
 still needs the author's explicit approval of that revision. A passing build, elapsed
 week, shorter tier, or maturity label cannot supply approval. Any edit after preview
