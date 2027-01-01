@@ -534,18 +534,38 @@ const tabs = [
 
         // ---- UI language (en / zh) ----
         // Separate from the dictation language (LANG_KEY): this governs the app
-        // chrome. Defaults to the browser preference, then remembers the reader's
+        // chrome. Defaults to Chinese, then remembers the reader's
         // choice. Page scripts call t(...) at render time, so a toggle just sets
         // the pref and reloads — every string is re-resolved from the dictionary.
         const getUiLang = () => {
           const v = localStorage.getItem(UI_LANG_KEY);
           if (v === 'en' || v === 'zh') return v;
-          return (navigator.language || 'en').toLowerCase().startsWith('zh') ? 'zh' : 'en';
+          return 'zh';
         };
         const setUiLang = (l) => { localStorage.setItem(UI_LANG_KEY, l); };
 
         const I18N = {
           en: {
+            'write.capture': 'Save a thought',
+            'write.resume': 'Keep writing',
+            'write.label': 'Chinese draft · saved in this browser',
+            'write.help': 'Writing help',
+            'write.tip': 'What have you explained to several people lately?',
+            'write.request': 'Copy the draft and request into your writing conversation',
+            'write.opening': 'Try two openings',
+            'write.reader': 'Where did you lose the thread?',
+            'write.review': 'Prepare a Chinese publication preview',
+            'write.copy': 'Copy request',
+            'write.saved': 'Saved on this device.',
+            'write.failed': 'Could not save here. Copy your text before leaving.',
+            'write.conflict': 'Another tab saved a different draft. Copy this text before reloading.',
+            'write.copied': 'Copied. Paste into your writing conversation.',
+            'write.manual': 'Select and copy the request below.',
+            'write.translate': 'Translate into English',
+            'write.source': 'Choose a published Chinese original',
+            'write.send': 'Request translation',
+            'write.requested': 'Request saved for the drafter. Review the English preview before publishing.',
+            'capture.sourceLabel': 'Source URL · optionally note a technique you liked above',
             'tab.today': 'Today', 'tab.capture': 'Capture', 'tab.answer': 'Answer', 'tab.publish': 'Publish',
             'shell.configTitle': 'The notebook server needs attention',
             'shell.configBody': ' — nothing can load or save right now. Anything you capture stays safe on this phone and syncs once it’s fixed.',
@@ -622,7 +642,7 @@ const tabs = [
             'answer.cantLoad': 'Couldn’t load the questions: {msg}', 'answer.loading': 'loading…',
             'answer.listening': 'listening…',
 
-            'today.title': 'Today', 'today.lede': 'What the writing pipeline needs from you — usually nothing, sometimes two minutes.',
+            'today.title': 'Today', 'today.lede': 'Write in Chinese at your own pace.',
             'today.now': 'Up to you', 'today.quickPlaceholder': 'Save a quick thought…', 'today.quickSave': 'Save',
             'today.belt': 'The belt',
             'today.beltThoughts': 'thoughts', 'today.beltTopics': 'topics', 'today.beltQuestions': 'questions',
@@ -634,7 +654,7 @@ const tabs = [
             'today.foldDesk': 'Waiting to publish', 'today.whenDesk': 'checked Fri',
             'today.foldPublished': 'Published', 'today.siteLink': 'the site →',
             'today.howSummary': 'How this works',
-            'today.howBody': 'Save thoughts any time, steer the topic queue, and answer the week’s questions in your own words. The pipeline runs the rest on a weekly rhythm: picks topics Mon, writes questions Tue, drafts Thu, checks Fri. You publish with one tap.',
+            'today.howBody': 'Save a thought to the inbox or resume the draft on this device. Review and publish the Chinese original when ready.',
             'today.hint': 'Thoughts → topics → questions → drafts → published · the pipeline runs the belt, you supply the point of view',
             'today.yourTake': 'your take · {sub}', 'today.savedTick': 'saved ✓',
             'today.addTake': 'Add your take', 'today.takePlaceholder': 'Dictate or type what you think — fragments are fine…',
@@ -700,6 +720,26 @@ const tabs = [
             'publish.cantLoad': 'Couldn’t load the drafts: {msg}', 'publish.loading': 'loading…',
           },
           zh: {
+            'write.capture': '记一句',
+            'write.resume': '继续写',
+            'write.label': '中文草稿 · 仅保存在此浏览器',
+            'write.help': '写到这里想找点帮助',
+            'write.tip': '最近有什么事，你已经跟不同的人解释过好几次了？',
+            'write.request': '把草稿和请求复制到你的写作对话',
+            'write.opening': '帮我试个开头',
+            'write.reader': '读到哪里你没跟上？',
+            'write.review': '准备中文发布预览',
+            'write.copy': '复制请求',
+            'write.saved': '已保存在此设备。',
+            'write.failed': '保存失败。离开前请复制草稿。',
+            'write.conflict': '另一标签页已保存不同的草稿。请先复制这里的文字，再刷新。',
+            'write.copied': '已复制，可粘贴到你的写作对话。',
+            'write.manual': '请手动复制下方的请求。',
+            'write.translate': '翻成英文',
+            'write.source': '选一篇已发布的中文原稿',
+            'write.send': '提交英译请求',
+            'write.requested': '请求已记下，起草后会有英文版供你审阅。',
+            'capture.sourceLabel': '来源链接 · 上方可记下想借鉴的写法',
             'tab.today': '今天', 'tab.capture': '记录', 'tab.answer': '回答', 'tab.publish': '发布',
             'shell.configTitle': '笔记本服务器需要处理一下',
             'shell.configBody': '——现在什么都加载不了、也存不了。你记下的东西都安全留在这台手机上，修好后会自动同步。',
@@ -776,7 +816,7 @@ const tabs = [
             'answer.cantLoad': '加载问题失败：{msg}', 'answer.loading': '加载中…',
             'answer.listening': '聆听中…',
 
-            'today.title': '今天', 'today.lede': '写作流程需要你做的事——通常没有，偶尔两分钟。',
+            'today.title': '今天', 'today.lede': '随手记，也可以接着写上次的中文草稿。',
             'today.now': '需要你', 'today.quickPlaceholder': '随手存个想法…', 'today.quickSave': '保存',
             'today.belt': '传送带',
             'today.beltThoughts': '想法', 'today.beltTopics': '话题', 'today.beltQuestions': '问题',
@@ -788,7 +828,7 @@ const tabs = [
             'today.foldDesk': '等待发布', 'today.whenDesk': '周五检查',
             'today.foldPublished': '已发布', 'today.siteLink': '去网站 →',
             'today.howSummary': '这套流程怎么运转',
-            'today.howBody': '随时存想法、给话题队列指方向、用自己的话回答本周的问题。其余的由流程按周节奏跑：周一挑话题，周二写问题，周四出草稿，周五检查。你一键发布。',
+            'today.howBody': '记一句会把素材存入仓库；继续写会打开这台设备上的草稿。写好后即可单独预览并发布中文版。',
             'today.hint': '想法 → 话题 → 问题 → 草稿 → 发布 · 流程负责传送带，你负责观点',
             'today.yourTake': '你的看法 · {sub}', 'today.savedTick': '已保存 ✓',
             'today.addTake': '写下你的看法', 'today.takePlaceholder': '说或打出你的想法——碎片式也行…',
@@ -1008,7 +1048,7 @@ const tabs = [
         // everywhere as the fallback) ----
         const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
         const getDictLang = () => localStorage.getItem(LANG_KEY)
-          || ((navigator.language || 'en').toLowerCase().startsWith('zh') ? 'zh-CN' : 'en-US');
+          || 'zh-CN';
         let activeRec = null;
         function attachDictation(textarea, onState) {
           if (!SR) return null;

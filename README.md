@@ -92,7 +92,7 @@ Images referenced from frontmatter or post content go in `public/images/`.
 ## Editorial pipeline
 
 Capture original material, choose whether to develop it, write or request targeted help,
-review meaning and evidence, edit style, preview both languages, then explicitly publish.
+review meaning and evidence, edit style, preview the Chinese original, then explicitly publish. A finished Chinese post stands alone. Translate the approved text into English when Q requests it, in a separately reviewed PR.
 Saving an idea is not permission to draft; a private fragment or no draft is normal.
 Whole-draft generation remains available on explicit request. No weekly publishing quota,
 age-based downgrade, compulsory interview, retell, or A/B exercise.
@@ -122,7 +122,11 @@ dictionary), and shared `window.QN` helpers (auth'd fetch, status line,
 Web Speech dictation). On-screen copy speaks plain language — thoughts, questions,
 drafts — while URLs, file formats, and the API keep the pipeline's original names.
 
-**Today** (`/flow`) — the home screen; the whole pipeline at a glance:
+**Today** (`/flow`) opens with 记一句 and 继续写. Capture saves public-safe material to the inbox. The Chinese writing pad saves one working draft in this browser. Its optional help menu copies the text and selected request into the clipboard for Q to paste into a writing conversation. Review and publication still require explicit author action.
+
+For a published Chinese original without English, 翻成英文 records its key, source blob SHA and URL in the existing authenticated inbox. On its next run the drafter checks the request and opens or resumes an English translation PR. No model runs in the browser.
+
+The rest of Today shows pipeline activity:
 
 - **Up to you**: a prioritized list computed from the pipeline's clocks — PRs the
   ship gate marked ready, PRs approaching the 7-day downgrade / 14-day close, the
@@ -248,7 +252,7 @@ The API surface stays small, and every writable path is hard-coded in the Worker
 
 `.github/workflows/content-gate.yml` runs on every PR. It runs
 `scripts/content-gate.mjs` over the posts the PR adds, changes, or deletes —
-checking the tier tag, the bilingual pair (including orphaning by deletion), and
+checking the tier tag, the Chinese source for each English translation, and
 that essays carry a source link (plus advisory over-ceiling / em-dash / run-on
 warnings) — and then a full `npm run build`. Errors block; warnings don't. A PR
 that changes no posts passes cheaply, so it's safe to make this a required check.

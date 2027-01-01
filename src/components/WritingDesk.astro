@@ -1,0 +1,136 @@
+---
+import { getCollection } from 'astro:content';
+import { readFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+
+const posts = await getCollection('posts');
+const translated = new Set(posts.filter(p => p.data.lang === 'en').map(p => p.data.translationKey));
+const originals = posts.filter(p => p.data.lang === 'zh' && p.data.editorialStatus === 'active' && !translated.has(p.data.translationKey))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const choices = await Promise.all(originals.map(async post => {
+  // Pin the whole source, including its title, excerpt and lifecycle metadata.
+  const bytes = await readFile(post.filePath!);
+  const blob = createHash('sha1').update(`blob ${bytes.length}\0`).update(bytes).digest('hex');
+  return { key: post.data.translationKey, title: post.data.title, blob };
+}));
+---
+<section class="writing">
+  <div class="actions">
+    <a class="btn-ink" href="/capture/" data-i18n="write.capture">记一句</a>
+    <button class="btn-primary" id="resume-writing" type="button" aria-controls="writing-pad" aria-expanded="false" data-i18n="write.resume">继续写</button>
+  </div>
+  <section id="writing-pad" hidden>
+    <label for="working-text" data-i18n="write.label">中文草稿 · 仅保存在此浏览器</label>
+    <textarea id="working-text" rows="9" lang="zh-CN"></textarea>
+    <p id="writing-status" role="status"></p>
+    <details>
+      <summary data-i18n="write.help">写到这里想找点帮助</summary>
+      <p data-i18n="write.tip">最近有什么事，你已经跟不同的人解释过好几次了？</p>
+      <ul id="writing-seeds"></ul>
+      <label for="writing-task" data-i18n="write.request">把草稿和请求复制到你的写作对话</label>
+      <select id="writing-task">
+        <option value="opening" data-i18n="write.opening">帮我试个开头</option>
+        <option value="reader" data-i18n="write.reader">读到哪里你没跟上？</option>
+        <option value="review" data-i18n="write.review">准备中文发布预览</option>
+      </select>
+      <button id="copy-writing" type="button" data-i18n="write.copy">复制请求</button>
+      <textarea id="manual-copy" readonly hidden aria-label="Writing request"></textarea>
+    </details>
+  </section>
+  {choices.length > 0 && <details class="translation">
+    <summary data-i18n="write.translate">翻成英文</summary>
+    <label for="translation-source" data-i18n="write.source">选一篇已发布的中文原稿</label>
+    <select id="translation-source">{choices.map(c => <option value={c.key} data-blob={c.blob}>{c.title}</option>)}</select>
+    <button type="button" id="request-translation" data-i18n="write.send">提交英译请求</button>
+    <p id="translation-status" role="status"></p>
+  </details>}
+</section>
+
+<style>
+  .writing { margin: 1rem 0 1.6rem; }
+  .actions { display: flex; gap: .75rem; }
+  .actions > * { flex: 1; text-align: center; text-decoration: none; }
+  section section, .translation { margin-top: 1rem; }
+  label { display: block; margin: .7rem 0 .4rem; }
+  textarea, select { width: 100%; }
+  select { font: inherit; color: var(--ink); background: var(--card); padding: .55rem; margin-bottom: .5rem; }
+  summary { cursor: pointer; }
+  p, ul { font-size: .9rem; }
+</style>
+
+<script is:inline>
+  (() => {
+    const { $, t, getToken, needToken, api, localDate } = QN;
+    const editor = $('working-text');
+    const pad = $('writing-pad');
+    const status = $('writing-status');
+    const storageKey = 'qn-local-zh-draft';
+    let lastSaved = '';
+
+    $('resume-writing').addEventListener('click', () => {
+      pad.hidden = !pad.hidden;
+      $('resume-writing').setAttribute('aria-expanded', String(!pad.hidden));
+      if (pad.hidden) return;
+      // Reopen without losing unsaved text after a storage failure or conflict.
+      if (editor.value === lastSaved) {
+        try { lastSaved = localStorage.getItem(storageKey) || ''; editor.value = lastSaved; }
+        catch { status.textContent = t('write.failed'); }
+      }
+      editor.focus();
+    });
+    editor.addEventListener('input', () => {
+      $('manual-copy').hidden = true;
+      try {
+        if ((localStorage.getItem(storageKey) || '') !== lastSaved) {
+          status.textContent = t('write.conflict');
+          return;
+        }
+        localStorage.setItem(storageKey, editor.value);
+        lastSaved = editor.value;
+        status.textContent = t('write.saved');
+      } catch { status.textContent = t('write.failed'); }
+    });
+    const prompts = {
+      opening: '只根据下面的素材试两个中文开头，每个最多两句，保留我的原意和不确定性。请把建议放在原稿之外。',
+      reader: '请当一次读者，引用你最先没跟上的一句话，说清中间缺了什么。如果读得通，直接告诉我。保留原稿。',
+      review: '请根据这份中文稿，在 Q-notes 准备仅中文的发布预览 PR，按仓库规则审阅，等我确认后再发布。',
+    };
+    $('copy-writing').addEventListener('click', async () => {
+      if (!editor.value.trim()) { editor.focus(); return; }
+      const request = prompts[$('writing-task').value] + '\n\n' + editor.value;
+      try {
+        await navigator.clipboard.writeText(request);
+        status.textContent = t('write.copied');
+      } catch {
+        const box = $('manual-copy');
+        box.hidden = false; box.value = request; box.select();
+        status.textContent = t('write.manual');
+      }
+    });
+
+    const send = $('request-translation');
+    send?.addEventListener('click', async () => {
+      if (!getToken()) { needToken(); return; }
+      const source = $('translation-source');
+      const selected = source.selectedOptions[0];
+      const target = $('translation-status');
+      send.disabled = true;
+      source.disabled = true;
+      try {
+        await api('/api/spark', {
+          kind: 'link', date: localDate(),
+          text: '[英译请求] ' + selected.value + ' @ ' + selected.dataset.blob,
+          url: new URL('/zh/posts/' + encodeURIComponent(selected.value) + '/', location.origin).href,
+        });
+        target.textContent = t('write.requested');
+        selected.disabled = true;
+        const next = [...source.options].find(option => !option.disabled);
+        if (next) source.value = next.value;
+      } catch (e) {
+        target.textContent = e.message;
+      } finally {
+        send.disabled = source.disabled = [...source.options].every(option => option.disabled);
+      }
+    });
+  })();
+</script>

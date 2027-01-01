@@ -2,7 +2,7 @@
 
 An author-led process for a personal bilingual publication. Capture material, choose
 whether to develop it, write or request targeted help, review meaning, edit style,
-preview both languages, then explicitly publish. A private fragment, open question,
+preview the edition to publish, then explicitly publish. A private fragment, open question,
 or no draft is a normal successful outcome.
 
 This is the source of truth for `automations/`. `docs/material-form.md` owns material fit;
@@ -38,7 +38,7 @@ to publish it and encouraged completion beyond the available material.
   Existing headings and Hn/Cn IDs remain for client compatibility, not separate forms
   for Q to fill in. No mandatory retell, A/B, title/last-line, or voice-mining exercises.
 - Content changes use PRs. Publication requires explicit approval of the complete
-  reviewed revision, including both languages, titles, excerpts, and public metadata.
+  reviewed revision, including all editions in scope, titles, excerpts, and public metadata.
   Any subsequent edit needs a new preview/approval. #141 enforces this server-side.
 - No publication quota, Essay quota, age-based downgrade/closure, or seedling release
   valve. Material determines scope and length; the author determines publication.
@@ -102,7 +102,7 @@ releasing its backlog topic, so the request neither repeats nor comes back as a 
 
 Build the Author Kernel and Claim Ledger from safe input/source references (§10), then
 run Material Audit and choose the smallest honest form. Reuse claim IDs rather than
-repeating source inventories. Draft each language from the shared material; check meaning
+repeating source inventories. Draft Chinese from the selected material; for a requested translation check meaning
 by claim, not outline. After drafting, run the natural-endpoint check. Preserve useful
 late evidence or objections; remove unsupported completion rather than a fixed percentage.
 Review public metadata under the same evidence/uncertainty ceiling as the body. Only then
@@ -156,127 +156,23 @@ Before Ready, verify:
 - one compact review record using existing Material Audit / Form decision / Claim ledger /
   Bilingual parity headings; Hn entries only where a hypothesis is under consideration;
 - independent critic KEEP applicable to the semantic draft;
-- both languages preserve required claims, source support, numbers/dates, ownership,
+- available editions preserve required claims, source support, numbers/dates, ownership,
   uncertainty, and lifecycle; structure and length may differ;
-- `node scripts/content-gate.mjs <en file> <zh file>`, appropriate tests, and
+- `node scripts/content-gate.mjs <changed post files>`, appropriate tests, and
   `npm run build` pass. CI is mechanical evidence, never an editorial or author approval.
 
 Author publication approval follows preview of the complete revision. Changing a title,
 excerpt, either body, or any file at the approved head requires fresh preview/approval.
 
-## 6. Bilingual design (中英双语)
+## 6. Chinese originals and optional English translations
 
-### Editorial contract
+Write the Chinese original at `src/content/posts/<key>.zh.md`. Preview the complete Chinese revision at `/zh/posts/<key>`. A Chinese-only PR can receive KEEP and Ready and be published on its own. Keep the existing PR heading `## Bilingual parity` with “Chinese original only” for client compatibility.
 
-Every published piece has an English and a Chinese version, written as
-**transcreation, not literal translation**. The shared source of truth is the Claim
-Ledger, not mirrored article architecture.
+Only translate on Q's explicit request. The author workspace can record a request for a selected published original, including its translationKey and Git blob SHA. Routine 03 checks that revision, the current original and any existing translation PR before drafting. If the source changes substantively before approval, reconcile with Q's selected version before shipping. Translation authorization covers this source and language only.
 
-- **Identical in meaning**: thesis, required claim set, factual claims, numbers/dates,
-  source support, stance/uncertainty, and maturity/public meaning.
-- **Independent by language**: claim order, section structure/order, headings and number
-  of headings, paragraph boundaries, rhetorical entry/close, connective scaffolding,
-  and length. One language may merge sections the other splits, move context later, or
-  omit a heading the other needs.
-- **No hard length ratio**: a natural Chinese version may be materially shorter than the
-  English one because it needs fewer connective phrases, less repeated setup, or fewer
-  headings. Claim coverage, not word-count parity, is the test.
-- **Glossary-governed**: recurring terms (e.g., "agent" → 智能体, "forward-deployed
-  engineer", "reward hacking") use the renderings in `research/glossary.md` so the site
-  reads consistently over time. The drafter appends newly-decided terms each run.
+Translate directly from the approved Chinese text, including the title, excerpt and public metadata. Reuse its sources and terminology. Preserve claims, facts, anecdotes, attribution, uncertainty, evidence and lifecycle. Reorder sentences for natural English where helpful. Check by claim ID when a translation exists. Review and approve the English preview separately. Existing pairs retain their stable URLs.
 
-### Shared package, independent composition
-
-Before either language becomes prose, freeze one shared package:
-
-- Author Kernel (§10)
-- Claim Ledger (§10), with stable `C1`, `C2`, … IDs and required-language status
-- source links and factual support
-- source-confidence/domain-limit information from the interview material
-- glossary decisions
-- Material Audit when that stage exists for the piece
-
-Draft first in whichever language the author's source material leans toward. Then draft
-the second language **clean-room style from that shared package**, not from the first
-article's sentence order, section order, or headings. Close/hide the first-language prose
-while composing the second; reopen it only after both drafts exist for parity checking.
-
-This is not a quota for difference. If both languages independently arrive at the same
-shape, keep it. But matching structure is never required for parity, and suspicious 1:1
-heading/paragraph/claim alignment is an advisory translation-shape smell worth checking.
-
-### Claim-level parity
-
-Every load-bearing semantic claim has one stable Claim Ledger ID. Parity means:
-
-- every claim marked `Required in: EN + ZH` appears in both versions;
-- every number/date is consistent;
-- each source supports the same factual claim;
-- causal direction does not flip;
-- stance and uncertainty are equivalent;
-- a `Model-hypothesis` does not silently become adopted in one language only.
-
-Parity does **not** mean:
-
-- claim order must match;
-- section headings must correspond 1:1;
-- paragraph boundaries must match;
-- the counterargument must appear in the same location;
-- both files need the same opening or closing device;
-- both files need the same length.
-
-The drafter records the audit in the PR body:
-
-```md
-## Bilingual parity
-
-| ID | Claim | EN | ZH | Notes |
-|---|---|---|---|---|
-| C1 | <short claim> | ✅ | ✅ | zh appears before context |
-| C2 | <short claim> | ✅ | ✅ | en uses a separate paragraph |
-```
-
-The ship gate spot-checks this table against the two files. A missing required claim,
-changed certainty, changed number/date, changed causal direction, or source mismatch is
-a parity failure. Different order/headings/paragraphing/length is not.
-
-### Evidence-bearing vs rhetorical examples
-
-Examples follow their role in the argument:
-
-- If a specific company, study result, number, factual case, or firsthand event is
-  evidence for a load-bearing claim, both languages carry it unless the Claim Ledger
-  explicitly marks it optional/non-load-bearing.
-- If an example is purely rhetorical illustration, each language may use a culturally or
-  linguistically natural equivalent as long as it adds no new factual claim, changes no
-  thesis, and invents no firsthand experience.
-
-### Content model (Phase 2 implementation, separate PR)
-
-Current state: language is a tag (`"English"`); the schema has no language concept.
-Target state:
-
-1. **Schema** (`src/content.config.ts`): add
-   `lang: z.enum(['en', 'zh'])` and `translationKey: z.string()`
-   (shared slug linking the pair). Migrate the `"English"` tag off the existing posts.
-2. **Files**: `src/content/posts/<translationKey>.en.md` and `<translationKey>.zh.md`.
-3. **Routing**: English keeps current URLs (`/posts/<slug>`); Chinese lives at
-   `/zh/posts/<slug>`. Each post page shows a language toggle resolved via
-   `translationKey`. Index/journal/tag pages gain a language filter (default English,
-   sticky preference).
-4. **Feeds**: `/rss.xml` (en) and `/zh/rss.xml` (zh).
-5. **Typography**: verify CJK rendering in `global.css` (font stack fallback to
-   `"Noto Sans SC"`/system CJK fonts; check line-height and punctuation hanging).
-6. **Back-fill**: the three existing consulting essays get Chinese versions — three
-   ready-made early wins for the new pipeline.
-
-Until Phase 2 lands, the writing pipeline still doesn't block on the site work — but the
-zh file cannot live under `src/content/posts/` yet, because the collection publishes
-every file there and `src/pages/posts/[slug].astro` builds URLs from the file id (a
-`slug.zh.md` would go live at `/posts/slug.zh` in the English list and RSS). So
-pre-Phase-2 the drafter keeps the current `<slug>.md` convention for English and parks
-the Chinese version at `drafts/zh/<slug>.md`, outside the collection, in the same PR.
-Phase 2 includes moving parked zh files into place.
+The English file uses the same key at `src/content/posts/<key>.en.md`, served at `/posts/<key>`. Language-specific feeds and search use the actual published editions. A switch appears on the article once its counterpart exists. A superseded article must link to an active replacement in each language in which that article is available.
 
 ## 7. Capturing original material
 
@@ -452,7 +348,7 @@ or
 The ship gate applies the decision before its next verdict (§4.4). An adopted hypothesis
 is committed to `research/positions.md` **directly on `main`**, so it survives the PR's
 later fate. If the draft carries a hedged version, promote it to a plain author assertion
-in both languages; if fully quarantined, add the adopted assertion at the natural point in
+in the editions in scope; if fully quarantined, add the adopted assertion at the natural point in
 each language independently. A rejected hypothesis is stripped and recorded nowhere.
 
 Because adoption can change semantic scope, the ship gate then evaluates whether a fresh

@@ -10,7 +10,7 @@ Your job is to answer one question before mechanical shipping review begins:
 
 > Is this piece worth publishing in this shape, or did a competent model turn the available material into a more complete-looking argument than the author and evidence actually earned?
 
-Read `AGENTS.md`, `docs/pipeline.md`, `docs/material-form.md`, `docs/editorial-critic.md`, the current content PR, both language drafts, and the PR body's Author Kernel, Claim Ledger, Material Audit, Form decision, and Candidate hypotheses. Read relevant published Q-notes for comparison, but apply the strict-v1 archive rule: published article bodies are history/context for self-novelty and structure comparison, not authority for a current `Q-explicit` position.
+Read `AGENTS.md`, `docs/pipeline.md`, `docs/material-form.md`, `docs/editorial-critic.md`, the current content PR, the edition under review (and its Chinese source for a translation), and the PR body's Author Kernel, Claim Ledger, Material Audit, Form decision, and Candidate hypotheses. Read relevant published Q-notes for comparison, but apply the strict-v1 archive rule: published article bodies are history/context for self-novelty and structure comparison, not authority for a current `Q-explicit` position.
 
 You are allowed to recommend less: cut, downgrade, split, or skip. You do not reward conceptual breadth, a clean third act, a coined framework, a prediction, or a balanced-looking conclusion merely because they make the article feel finished.
 
@@ -186,10 +186,10 @@ After an initial `CUT` or `DOWNGRADE`, you may apply a targeted fix yourself onl
 1. the fix is purely subtractive or re-tiering;
 2. it introduces no new claim, mechanism, evidence, first-person stance, title thesis, or author judgment;
 3. the strongest single idea remains unchanged;
-4. both languages can preserve Claim Ledger parity without copying one language's rhetoric into the other;
+4. any requested translation can preserve Claim Ledger parity without copying one language's rhetoric into the other;
 5. the required change is unambiguous from existing material.
 
-Examples: delete a generic final section in both languages; remove an unearned prediction; change Essay → Note and trim sections that do not serve the retained claim.
+Examples: delete a generic final section in the editions under review; remove an unearned prediction; change Essay → Note and trim sections that do not serve the retained claim.
 
 Do **not** self-fix a `SPLIT` or `SKIP`, a disputed thesis, missing evidence, or anything that requires new author judgment. Do not write replacement theory to repair an overreach. Leave one precise blocker instead.
 

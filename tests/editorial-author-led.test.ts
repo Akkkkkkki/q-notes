@@ -1,4 +1,5 @@
-import { mkdtempSync, readFileSync, rmSync, copyFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, copyFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -37,5 +38,31 @@ describe('author-led writing: mechanical versus editorial evidence', () => {
     // Semantic verdict for this exact fixture is CUT/blocked in author-led-v1.md.
     // Passing this structural gate cannot establish source support or Q ownership.
     expect(run.status, run.stdout + run.stderr).toBe(0);
+  });
+});
+
+describe('publishing a Chinese original and translating it later', () => {
+  it('checks the actual collection as each edition arrives or is removed', () => {
+    const cwd = mkdtempSync(join(tmpdir(), 'chinese-first-'));
+    const posts = join(cwd, 'src/content/posts');
+    const script = fileURLToPath(new URL('../scripts/content-gate.mjs', import.meta.url));
+    const gate = () => spawnSync(process.execPath, [script], { cwd, encoding: 'utf8' });
+    const file = (lang: string) => `short-observation.${lang}.md`;
+    const add = (lang: string) => copyFileSync(
+      new URL(`./editorial/author-led/${file(lang)}`, import.meta.url), join(posts, file(lang)),
+    );
+    try {
+      mkdirSync(posts, { recursive: true });
+      add('zh');
+      expect(gate().status).toBe(0);
+      add('en');
+      expect(gate().status).toBe(0);
+      rmSync(join(posts, file('zh')));
+      const orphan = gate();
+      expect(orphan.status).toBe(1);
+      expect(orphan.stdout).toContain('missing Chinese original');
+    } finally {
+      rmSync(cwd, { recursive: true, force: true });
+    }
   });
 });

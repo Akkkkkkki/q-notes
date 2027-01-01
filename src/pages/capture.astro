@@ -133,7 +133,10 @@ import CompanionLayout from '../layouts/CompanionLayout.astro';
     <button class="kind" type="button" data-kind="link" aria-pressed="false" data-i18n="capture.kindLink">Link</button>
   </div>
 
-  <div id="source" hidden></div>
+  <label id="source" hidden>
+    <span data-i18n="capture.sourceLabel">来源链接 · 上方可记下想借鉴的写法</span>
+    <input id="link-url" type="url" placeholder="https://" />
+  </label>
   <button id="send" type="button" class="btn-ink btn-block" data-i18n="capture.save">Save thought</button>
   <div id="dest"></div>
 
@@ -181,7 +184,7 @@ import CompanionLayout from '../layouts/CompanionLayout.astro';
       }
     }
     if (sharedUrl) {
-      sourceEl.textContent = '← ' + sharedUrl;
+      $('link-url').value = sharedUrl;
       sourceEl.hidden = false;
       setKind('link'); // a shared link is a link capture
     }
@@ -280,6 +283,7 @@ import CompanionLayout from '../layouts/CompanionLayout.astro';
     // --- kind chips -----------------------------------------------------------
     function setKind(next) {
       kind = next;
+      sourceEl.hidden = kind !== 'link' && !$('link-url').value;
       for (const b of $('kinds').children) b.setAttribute('aria-pressed', String(b.dataset.kind === kind));
       updateDest();
     }
@@ -332,8 +336,8 @@ import CompanionLayout from '../layouts/CompanionLayout.astro';
       sparkEl.value = '';
       lines = [];
       if (mode === 'tidy') renderTidied();
-      sharedUrl = '';
-      sourceEl.hidden = true;
+      $('link-url').value = '';
+      sourceEl.hidden = kind !== 'link';
       updateDest();
     }
 
@@ -397,8 +401,11 @@ import CompanionLayout from '../layouts/CompanionLayout.astro';
     async function send() {
       if (sendEl.disabled) return;
       const texts = currentLines();
+      const url = $('link-url').value.trim();
+      if (!texts.length && url) texts.push(t('capture.kindLink'));
       if (!texts.length) return;
-      const spark = { lines: texts, kind, url: sharedUrl, date: localDate() };
+      if (url && !$('link-url').reportValidity()) return;
+      const spark = { lines: texts, kind, url, date: localDate() };
 
       sendEl.disabled = true;
       setStatus(t('capture.saving'));

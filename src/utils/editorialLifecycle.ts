@@ -49,21 +49,19 @@ export function validateEditorialCollection(posts: Array<{ data: EditorialLifecy
   for (const [key, pair] of groups) {
     const en = pair.get('en');
     const zh = pair.get('zh');
-    if (!en || !zh) {
-      if ([...pair.values()].some(isNonActiveEditorial)) errors.push(`${key}: lifecycle requires both language versions`);
-      continue;
+    if (en && !zh) errors.push(`${key}: missing Chinese original`);
+    if (en && zh) {
+      if (editorialStatusOf(en) !== editorialStatusOf(zh)) errors.push(`${key}: editorialStatus differs between en/zh`);
+      if (en.supersededBy !== zh.supersededBy) errors.push(`${key}: supersededBy differs between en/zh`);
+      if (dateKey(en.statusDate) !== dateKey(zh.statusDate)) errors.push(`${key}: statusDate differs between en/zh`);
+      // Reasons are transcreated: require matching presence, not identical prose.
+      if (Boolean(en.archiveReason?.trim()) !== Boolean(zh.archiveReason?.trim())) errors.push(`${key}: archiveReason must be present in both languages`);
     }
-    if (editorialStatusOf(en) !== editorialStatusOf(zh)) errors.push(`${key}: editorialStatus differs between en/zh`);
-    if (en.supersededBy !== zh.supersededBy) errors.push(`${key}: supersededBy differs between en/zh`);
-    if (dateKey(en.statusDate) !== dateKey(zh.statusDate)) errors.push(`${key}: statusDate differs between en/zh`);
-    // Reasons are transcreated: require matching presence, not identical prose.
-    if (Boolean(en.archiveReason?.trim()) !== Boolean(zh.archiveReason?.trim())) errors.push(`${key}: archiveReason must be present in both languages`);
-    for (const data of [en, zh]) {
+    for (const [lang, data] of pair) {
       if (editorialStatusOf(data) !== 'superseded' || !data.supersededBy) continue;
-      const target = groups.get(data.supersededBy);
-      if (data.supersededBy === key || !target?.get('en') || !target?.get('zh') ||
-          !isActiveEditorial(target.get('en')!) || !isActiveEditorial(target.get('zh')!)) {
-        errors.push(`${key}: supersededBy must reference a different active bilingual post`);
+      const target = groups.get(data.supersededBy)?.get(lang);
+      if (data.supersededBy === key || !target || !isActiveEditorial(target)) {
+        errors.push(`${key}/${lang}: supersededBy must reference a different active post in the same language`);
       }
     }
   }

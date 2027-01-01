@@ -99,7 +99,7 @@ A Note needs:
 - one supported point, specific personal scene/observation, **or** useful unresolved question;
 - at least one irreplaceable concrete example, mechanism, firsthand observation, or evidence-bearing case;
 - clear ownership and epistemic boundaries;
-- both language versions with Claim Ledger parity;
+- the Chinese original; check Claim Ledger parity for a requested translation;
 - a passing build.
 
 A counterpoint is **conditional**, not a slot. Include one when a strong informed reader would actually object, evidence is mixed, or the Note makes a broad causal claim. A narrow field note, correction, question memo, or application note may not need one. Do not write a fake "to be fair" paragraph to pass the checklist.
@@ -140,8 +140,8 @@ The outline comes **after** the Material Audit and Form decision. Draft from the
 2. Run Material Audit.
 3. Pick internal form and public tier.
 4. Decide which candidate sections pass the irreplaceable-material test.
-5. Draft the first language naturally from the shared package.
-6. Draft the second language clean-room style from the same package, preserving #69 claim parity without mirroring structure.
+5. Draft the Chinese original from the shared package.
+6. Translate the approved Chinese text on request, preserving claim parity.
 7. Check the natural endpoint: mentally remove the late portion; keep it only when it
    adds necessary material or a live objection. No fixed deletion percentage.
 8. Review ownership, evidence, and title/excerpt certainty before the human-style pass.

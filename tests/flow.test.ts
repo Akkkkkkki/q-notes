@@ -179,7 +179,7 @@ describe('GET /api/flow', () => {
       files: ['src/content/posts/agents.en.md', 'src/content/posts/agents.zh.md'],
       comments: ['Ready to ship — checklist passes.'],
     });
-    // Two published pairs on disk → the belt's last node reads 2, not 4.
+    gh.seedFile('src/content/posts/new-note.zh.mdx', '# 中文');
     for (const slug of ['taste-is-judgment', 'consulting-barbell']) {
       gh.seedFile(`src/content/posts/${slug}.en.md`, '# en\n');
       gh.seedFile(`src/content/posts/${slug}.zh.md`, '# zh\n');
@@ -204,7 +204,7 @@ describe('GET /api/flow', () => {
 
     expect(data.published).toHaveLength(2);
     expect(data.published[0].date).toBe(daysAgo(4));
-    expect(data.publishedTotal).toBe(2); // one per en/zh pair
+    expect(data.publishedTotal).toBe(3); // two pairs and one Chinese original
 
     expect(data.schedule.map((s: any) => s.routine)).toEqual([
       'Scout',

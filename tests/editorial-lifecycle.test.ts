@@ -61,13 +61,21 @@ describe('collection lifecycle safety', () => {
       ...pair('old', { editorialStatus: 'superseded', supersededBy: target }),
       ...pair('incomplete').slice(0, 1),
       ...pair('withdrawn', { editorialStatus: 'archived' }),
-    ])).toContain('old: supersededBy must reference a different active bilingual post');
+    ])).toContain('old/zh: supersededBy must reference a different active post in the same language');
   });
   it('validates reverse references when a previously active target is withdrawn', () => {
     const posts = [...pair('old', { editorialStatus: 'superseded', supersededBy: 'new' }), ...pair('new')];
     expect(validateEditorialCollection(posts)).toEqual([]);
     posts[3].data.editorialStatus = 'archived';
-    expect(validateEditorialCollection(posts)).toContain('old: supersededBy must reference a different active bilingual post');
+    expect(validateEditorialCollection(posts)).toContain('old/zh: supersededBy must reference a different active post in the same language');
+  });
+  it('accepts Chinese originals through publication, replacement and archival', () => {
+    const zh = (key: string, data = {}) => pair(key, data)[1];
+    expect(validateEditorialCollection([
+      zh('new'), zh('old', { editorialStatus: 'superseded', supersededBy: 'new' }),
+      zh('archive', { editorialStatus: 'archived', archiveReason: '已归档' }),
+    ])).toEqual([]);
+    expect(validateEditorialCollection([pair('orphan')[0]])).toContain('orphan: missing Chinese original');
   });
   it('labels history in each reading language', () => {
     expect(editorialStatusLabel({ editorialStatus: 'archived' }, 'zh')).toBe('已归档');

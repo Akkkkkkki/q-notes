@@ -33,6 +33,8 @@ There is currently no repo-backed location that should be described as genuinely
 Genuinely private source material should remain outside this repository until a separate
 storage boundary is deliberately chosen.
 
+The Chinese writing pad on /flow/ saves only in this browser's localStorage. Clearing site data removes it. Copying a help request puts the selected text on the clipboard. The separate translation action submits only a published article reference and its revision to the public repo-backed inbox.
+
 ## Migration policy
 
 This change does not move, rewrite, or delete existing ideas or drafts. If a future change

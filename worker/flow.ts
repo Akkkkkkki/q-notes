@@ -340,15 +340,13 @@ function deriveStatus(raw: string, ageDays: number): BacklogItem['status'] {
   return status;
 }
 
-/**
- * Lifetime published count — one per bilingual pair, so the belt's last node
- * reads as the archive size, not the file count. Posts are `<slug>.en.md` /
- * `<slug>.zh.md`; counting the English half gives the piece count. Never a
- * blocker: a listing failure just reports zero.
- */
+/** Count each published stem once, including Chinese originals awaiting translation. */
 async function publishedCount(env: Env): Promise<number> {
   try {
-    return (await listDir(env, POSTS_DIR)).filter((n) => n.endsWith('.en.md')).length;
+    const stems = (await listDir(env, POSTS_DIR))
+      .filter(name => /\.(en|zh)\.mdx?$/.test(name))
+      .map(name => name.replace(/\.(en|zh)\.mdx?$/, ''));
+    return new Set(stems).size;
   } catch {
     return 0;
   }
