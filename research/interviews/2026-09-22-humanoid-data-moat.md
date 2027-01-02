@@ -1,7 +1,7 @@
 # Interview: The humanoid data moat lasted about as long as the marketing slide
 
 **Source:** backlog item 2026-09-07 — The humanoid data moat lasted about as long as the marketing slide
-**Status:** Awaiting answers
+**Status:** Closed (not this topic, 2027-01-02)
 
 ## The idea in three sentences
 
