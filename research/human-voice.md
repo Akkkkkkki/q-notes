@@ -338,9 +338,13 @@ Run these before the pattern sweep. A sentence you cut doesn't need its words fi
 
     "The honest version/answer/counterpoint" appears in 6 of our 14 English posts,
     which makes it the most reused frame we have. The Chinese posts carry the
-    same frame as 诚实的版本, 诚实的反方 and 老实的答案. When the author really said it,
-    it can stay once. It shouldn't be the house way to introduce a point. The gate flags
-    both languages.
+    same frame as 诚实的版本, 诚实的反方 and 老实的答案. Q confirmed in the follow-up to
+    #165 that these lead-ins sound stiff. Start with the judgment or objection in either
+    language. For example, “诚实的反方：也许我把这个词撑过头了。” becomes
+    “也许我把这个词撑过头了。” Keep the uncertainty in “也许”.
+    The gate warns from the first use. An editor can keep the wording once if it comes
+    from Q's own words and matters in context. A personal admission such as the
+    “And if I'm honest…” closer Q chose in #149 can stand on its own.
 33. **Don't narrate the piece.** Sentences about the article are sentences not about the
     subject. Pinker calls this metadiscourse. Cut "In this post", "As we'll see", "Let's
     look at", "In other words", "To sum up", and openings like "This is the third in a

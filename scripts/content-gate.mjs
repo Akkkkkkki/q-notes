@@ -454,7 +454,11 @@ const EN_UNSLOP = [
 // alone appears in 6 of them, which makes it the corpus's most reused frame.
 const EN_PLAIN = [
   {
-    re: /\bhere'?s (?:the (?:thing|question|catch|problem|kicker|twist|point|part|rub|trick)|why|what)\b|\bthe honest (?:version|answer|counterpoint|counter-case|truth)\b|\bthe (?:real|actual|true) \w+(?:-\w+)? (?:is|isn't|was)\b|\bthe (?:truth|reality) is\b|\bwhat'?s (?:interesting|striking|notable|telling) (?:is|here)\b|\bit turns out\b|\bmake no mistake\b|\blet that sink in\b/gi,
+    re: /\bthe honest (?:version|answer|counterpoint|counter-case|truth)\b/gi,
+    why: "lead with the point or objection; keep this opener only if Q used it here (§3.32)",
+  },
+  {
+    re: /\bhere'?s (?:the (?:thing|question|catch|problem|kicker|twist|point|part|rub|trick)|why|what)\b|\bthe (?:real|actual|true) \w+(?:-\w+)? (?:is|isn't|was)\b|\bthe (?:truth|reality) is\b|\bwhat'?s (?:interesting|striking|notable|telling) (?:is|here)\b|\bit turns out\b|\bmake no mistake\b|\blet that sink in\b/gi,
     why: 'staged reveal; state the answer itself (§3.32)',
   },
   {
@@ -551,7 +555,7 @@ const ZH_STOCK =
 // is the zh side of an EN_PLAIN hit. "真正…不是" is a contrast, not a reveal, so a 是
 // after 不 doesn't count.
 const ZH_REVEAL =
-  /真正的?[^，。！？：；]{0,8}(?<!不)(?:是|在于)|(?:诚实|老实|坦诚|坦白)的(?:答案|版本|反方|说法)|答案是：|问题在于：/g;
+  /真正的?[^，。！？：；]{0,8}(?<!不)(?:是|在于)|(?<honestFrame>(?:诚实|老实|坦诚|坦白)的(?:答案|版本|反方|说法))|答案是：|问题在于：/g;
 const countHan = (s) => (s.match(/[一-鿿]/g) || []).length;
 
 const errors = [];
@@ -1004,8 +1008,16 @@ for (const file of targets) {
     for (const m of [...new Set(bodyProse.match(ZH_STOCK) || [])].slice(0, ZH_MAX_REPORTED)) {
       warn(name, `套话 "${m}" — 删掉，或换成它具体指的那件事 (§3.37)`);
     }
-    for (const m of [...new Set(bodyProse.match(ZH_REVEAL) || [])].slice(0, ZH_MAX_REPORTED)) {
-      warn(name, `"${m}…" — 先铺垫再揭晓的句式，直接说答案 (§3.32)`);
+    const reportedReveals = new Set();
+    for (const match of bodyProse.matchAll(ZH_REVEAL)) {
+      const phrase = match[0];
+      if (reportedReveals.has(phrase)) continue;
+      const advice = match.groups.honestFrame
+        ? '直接写判断或反对理由。确有 Q 在此处的原话时才考虑保留'
+        : '先铺垫再揭晓的句式，直接说答案';
+      warn(name, `"${phrase}…" — ${advice} (§3.32)`);
+      reportedReveals.add(phrase);
+      if (reportedReveals.size >= ZH_MAX_REPORTED) break;
     }
     // Heavily stacked 不是…而是… (the zh form of "It is not X. It is Y." — fine once, noise repeated).
     const cleft = (prose.match(/不是[^，。、]{1,20}而是/g) || []).length;

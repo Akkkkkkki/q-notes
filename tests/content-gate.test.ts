@@ -249,6 +249,13 @@ describe('plain sentences (human-voice §3.29, §3.32–3.33)', () => {
     expect(out).toContain('plain: "the real cost is"');
   });
 
+  it('reviews a single stock opener but allows the personal admission Q chose in #149', () => {
+    const opener = gate('honest.en.md', EN_FM, 'The honest counterpoint: the sample was small.');
+    expect(opener).toContain('plain: "the honest counterpoint" — lead with the point or objection');
+    const admission = gate('admission.en.md', EN_FM, "And if I'm honest, there's a small sense of jealousy in there too.");
+    expect(admission).not.toContain('§3.32');
+  });
+
   it('flags sentences about the piece', () => {
     const out = gate('r2.en.md', EN_FM, "In this post I look at reviews. Let's dive into the queue. In other words, it's slow.");
     expect(out).toContain('plain: "in this post"');
@@ -277,12 +284,19 @@ describe('中文 套话与揭晓句式 (human-voice §3.32, §3.37)', () => {
     expect(out).toContain('"老实的答案…"');
   });
 
+  it('reviews a single stock opener but allows a personal admission in Chinese', () => {
+    const opener = gate('honest.zh.md', ZH_FM, '诚实的反方：也许我把这个词撑过头了。');
+    expect(opener).toContain('"诚实的反方…" — 直接写判断或反对理由');
+    const admission = gate('admission.zh.md', ZH_FM, '说实话，我也有点嫉妒。');
+    expect(admission).not.toContain('§3.32');
+  });
+
   it('does not treat 真正…不是 as a reveal', () => {
     expect(gate('s3.zh.md', ZH_FM, '真正让人记住的游戏不是这样。')).not.toContain('先铺垫');
   });
 
   it('ignores headings', () => {
-    expect(gate('s4.zh.md', ZH_FM, '## 一个诚实的反方观点\n\n评审没人看。')).not.toContain('先铺垫');
+    expect(gate('s4.zh.md', ZH_FM, '## 一个诚实的反方观点\n\n评审没人看。')).not.toContain('§3.32');
   });
 });
 

@@ -72,6 +72,7 @@ Words, framings, and hedges the author would not use. The ship gate flags these.
 - Clever one-off metaphors that sound smart but add nothing a plain word wouldn't (e.g. "internal weather" for office politics). Reused keyword metaphors are the exception — coin them on purpose, then reuse.
 - Vocabulary doing the work that insight should — if a sentence's only payload is its phrasing, cut or replace it.
 - Uncontracted English in running prose — "do not"/"it is" everywhere reads robotic; write "doesn't"/"it's" and expand only for deliberate emphasis.
+- Give the judgment or objection directly. Q finds “the honest version / answer / counterpoint”, “坦诚的答案” and “诚实的反方” stiff as paragraph openers (#165). In #149 she chose “And if I'm honest…” when admitting her own jealousy. Keep that distinction when editing a personal admission.
 - Template slots reused across posts — the fixed "Here is the prediction: by the end of 20XX..." closer frame, or any opening/closing framing repeated from the last three posts.
 - Rhetorical-question volleys — a run of questions nobody answers; ask at most one unanswered question per post.
 - LLM lexicon: delve, underscore (verb), intricate, crucial, pivotal, robust, landscape, leverage (verb), "it's important to note". 中文对应：值得注意的是、综上所述、进行/作为/基于 等空转词、三句排比、升华句。
